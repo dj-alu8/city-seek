@@ -43,6 +43,8 @@ npm run dev
 | `npm run map:taipei` | 重新生成台北地圖；加上 `-- --refresh` 會重新下載 OSM |
 | `npm run map:test` | 重新生成測試街區 |
 | `npm run quests:taipei` | 由地圖重新產生台北的自動任務，同一個 seed 結果相同 |
+| `npm run images:taipei` | 蒐集台北地圖範圍內授權明確的街景照片並輸出覆蓋率報告（約 10 分鐘；加上 `-- --offline` 只用現有資料重新判定） |
+| `npm run images:review` | 開啟本機的 Photo Review 頁面，檢查並修正照片 |
 | `npm run assets:characters` | 重新產生角色 sprite |
 
 架構見 [ARCHITECTURE.md](ARCHITECTURE.md)，後續規劃見 [ROADMAP.md](ROADMAP.md)。
@@ -55,7 +57,23 @@ npm run dev
 - **虛構**：店名、招牌文字、NPC、對話、寶藏與任務故事。路名、車站、學校與大樓使用真名。
 - **測試資料**：`maps/test-block` 整張都是虛構的，畫面上會標示。
 
-每個外觀欄位都記錄來源（`osm`、`photo`、`manual`、`procedural`）。目前沒有使用任何照片。
+每個外觀欄位都記錄來源（`osm`、`photo`、`manual`、`procedural`）。遊戲目前沒有使用任何照片。
+
+## 街景照片素材庫
+
+`npm run images:taipei` 依地圖範圍與地標名稱搜尋照片，檢查授權與品質，配對 OSM 建築，結果放在 `photo-library/taipei-demo/`。這是離線工具，遊戲不會讀取。最新結果見 [coverage.md](photo-library/taipei-demo/coverage.md)。
+
+| 來源 | 照片授權 | 需要 |
+|---|---|---|
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) | 每張不同，逐張判定 | 無 |
+| [Mapillary](https://www.mapillary.com/terms) | CC BY-SA，另有平台條款 | 環境變數 `MAPILLARY_TOKEN`，沒有就略過並寫進報告 |
+| [KartaView](https://kartaview.org/terms) | CC BY-SA 4.0 | 無 |
+
+- 每張照片分別記錄 `allowLocalStorage`、`allowRedistribution`、`allowModification`、`allowAIAnalysis`、`allowGameAsset`，並附依據與義務。授權不明時全部為 `false`，也不會下載。
+- 授權允許不等於已核准。只有在 Photo Review 按下「核准為遊戲素材」的照片才會進入 `game-assets.json`。
+- CC BY-SA 的照片改作後（例如貼圖或衍生模型）必須以相同授權分享，且都要標示作者。
+- 授權只處理著作權，不含照片中人物的肖像權、商標或藝術品的權利。這裡的判定不是法律意見。
+- 人工修正存在 `corrections.json`，重新蒐集不會覆寫。照片檔不進 git。
 
 ## 部署
 

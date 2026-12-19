@@ -1,0 +1,50 @@
+{
+  "note": "Search terms and building names for tools/street-images. Not read by the game.",
+  "magneticDeclination": -5,
+  "search": [
+    "忠孝新生站",
+    "Zhongxiao Xinsheng Station",
+    "國立臺北科技大學",
+    "National Taipei University of Technology",
+    "NTUT",
+    "Mega Holdings Building",
+    "兆豐國際商業銀行",
+    "和苑三井花園飯店",
+    "Mitsui Garden Hotel Taipei",
+    "凱統大飯店",
+    "KDM Hotel",
+    "證期大樓",
+    "Securities and Futures Building",
+    "世界貿易大樓 忠孝新生站",
+    "忠孝東路二段",
+    "新生南路一段",
+    "臨沂街",
+    "忠孝國小"
+  ],
+  "aliases": {
+    "way/206812297": ["Mega Holdings Building", "兆豐國際商銀大樓"],
+    "way/264299564": ["世界貿易大樓 忠孝新生站"],
+    "way/271231737": ["Securities and Futures Building", "證期大樓"],
+    "way/347314128": ["KDM Hotel", "凱統飯店"],
+    "way/815912863": ["Mitsui Garden Hotel Taipei", "三井花園飯店"],
+    "way/1437064145": ["NTUT Yida Corridor", "臺北工業學校一大川堂"],
+    "way/229029588": ["臺北科技大學設計學院"],
+    "way/244010238": ["NTUT Red House", "臺北工業學校紅樓", "台北科大紅樓", "北科大紅樓"]
+  },
+  "groups": [
+    {
+      "context": ["臺北科技大學", "臺北科大", "北科大", "NTUT", "Taipei University of Technology", "Taipei Tech"],
+      "buildings": [
+        "way/229029588", "way/229029586", "way/229029471", "way/1095820624", "way/1437064145", "way/199373555",
+        "way/229029464", "way/229029468", "way/229029469", "way/283887809", "way/229029470", "way/283887803",
+        "way/244010238", "way/283887810", "way/283887806",
+        "way/229029466", "way/283887800", "way/283887805", "way/408288517", "way/1437064089", "way/1437064091"
+      ]
+    }
+  ],
+  "elsewhere": [
+    "Sun Yat-sen Memorial Hall", "Chiang Kai-shek", "Gate of Great Piety", "Xinsheng North Road", "新生北路", "新生高架橋",
+    "Zhongshan District", "Taipei Main Station", "Shandao Temple Station", "Ximending", "Shilin Night Market", "Dazhi",
+    "國立臺灣大學", "磯永吉", "Unidentified locations in Taipei", "善導寺站"
+  ]
+}

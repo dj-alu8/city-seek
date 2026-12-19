@@ -9,12 +9,14 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:tools": "python -m unittest discover -s tools/map-generator/tests && python -m unittest discover -s tools/image-analysis/tests",
+    "test:tools": "python -m unittest discover -s tools/map-generator/tests && python -m unittest discover -s tools/image-analysis/tests && python -m unittest discover -s tools/street-images/tests",
     "test:e2e": "node tests/e2e.mjs",
     "perf": "node tests/perf.mjs",
     "assets:characters": "node tools/assets/make-characters.mjs",
     "map:taipei": "python tools/map-generator/cli.py --config maps/taipei-demo/source.json",
     "map:test": "python tools/map-generator/make_test_block.py",
+    "images:taipei": "python -X utf8 tools/street-images/collect.py --map maps/taipei-demo",
+    "images:review": "python -X utf8 tools/street-images/review.py --map maps/taipei-demo",
     "quests:taipei": "node tools/quests/generate.mjs --map taipei-demo --seed 168 --count 6 --unlock 3"
   },
   "dependencies": {

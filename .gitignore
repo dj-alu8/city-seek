@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 test-results/
 .DS_Store
+# Photos stay local; human decisions and the coverage report are kept.
+photo-library/*/*
+!photo-library/*/corrections.json
+!photo-library/*/coverage.md

@@ -43,14 +43,14 @@ class ManualProvider:
 PROVIDERS = {"manual": ManualProvider}
 
 
-def match(photo, buildings, origin, reach=80):
+def match(photo, buildings, origin, reach=80, rays=RAYS):
     """Building the photo looks at: the explicit ID, or the first facade along the viewing direction."""
     if photo.get("buildingId"):
         return photo["buildingId"]
     if photo.get("heading") is None or photo.get("lat") is None:
         return None
     p = project(photo["lat"], photo["lon"], origin["lat"], origin["lon"])
-    for off in RAYS:
+    for off in rays:
         a = math.radians(photo["heading"] + off)
         q, best = (p[0] + math.sin(a) * reach, p[1] - math.cos(a) * reach), None
         for f in buildings:

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Review</title>
+<link rel="stylesheet" href="review.css">
+<main>
+  <section id="map-pane" aria-label="地圖">
+    <svg id="map" role="img" aria-label="照片位置與建築"></svg>
+    <p id="hint" role="status"></p>
+    <ul id="legend">
+      <li><i class="k covered"></i>已有可用照片</li>
+      <li><i class="k missing"></i>缺照片</li>
+      <li><i class="k outside"></i>範圍外建築</li>
+      <li><i class="k usable"></i>可用照片</li>
+      <li><i class="k other"></i>未採用照片</li>
+    </ul>
+  </section>
+  <aside>
+    <header>
+      <h1>Photo Review <small id="map-name"></small></h1>
+      <p id="summary"></p>
+      <div id="filters">
+        <label>狀態 <select id="f-status"></select></label>
+        <label>配對 <select id="f-match">
+          <option value="">全部</option><option value="matched">已配對建築</option><option value="unmatched">未配對</option>
+          <option value="weak">信心低於 0.7</option><option value="manual">人工修正過</option></select></label>
+        <label>來源 <select id="f-provider"></select></label>
+        <label class="wide">搜尋 <input id="f-text" type="search" placeholder="標題、作者、建築"></label>
+      </div>
+    </header>
+    <div id="detail" hidden></div>
+    <ol id="list"></ol>
+  </aside>
+</main>
+<script type="module" src="review.js"></script>
+</html>

@@ -4,6 +4,7 @@ virtual-map 把真實地理資料重建成可探索的 2.5D 風格化世界。�
 
 ```
 OSM ──▶ tools/map-generator ──▶ maps/<id>/ ──▶ src/（引擎，瀏覽器執行）
+線上照片 ─▶ tools/street-images ─▶ photo-library/<id>/（本地素材庫，人工審核）
 照片 ─▶ tools/image-analysis ─▶ photo-analysis.json ─┘（生成器讀取）
 人工 ─▶ overrides.json / events.json / quests.json ──┘（只讀，絕不覆寫）
 maps/<id>/ ─▶ tools/quests ─▶ quests.generated.json ─┘（由地圖自動出題）
@@ -31,6 +32,7 @@ maps/<id>/ ─▶ tools/quests ─▶ quests.generated.json ─┘（由地圖�
 | `events.json` | 人工 | NPC、可互動點、地圖轉場；`quests` 列出要載入的任務檔 |
 | `quests.json` | 人工 | 尋寶任務、紀念品、成就、地標（選用） |
 | `quests.generated.json` | 任務生成器 | 自動產生的任務（選用） |
+| `images.json` | 人工 | 照片搜尋詞、建築別名、磁偏角（選用，遊戲不讀取） |
 | `photo-analysis.json` | 影像分析（選用） | 照片得到的外觀 |
 
 GeoJSON 的座標是本地公尺，不是經緯度（`crs` 有註明），這樣引擎不需要投影。
@@ -55,6 +57,17 @@ GeoJSON 的座標是本地公尺，不是經緯度（`crs` 有註明），這樣
 ## 影像分析（`tools/image-analysis/`）
 
 照片 manifest（位置、方位角或 building ID）→ provider → 符合 `schema.json` 的結構化 JSON → matcher 對應建築 → `photo-analysis.json`。Phase 1 只有讀取人工 JSON 的 provider；之後的 AI provider 實作同一介面即可。
+
+## 街景照片蒐集（`tools/street-images/`）
+
+離線工具，不修改 map package，也不被引擎讀取。流程是 provider 搜尋 → `licenses.py` 判定授權 → `subjects.py` 判斷題材 → 下載 → `quality.py` 檢查品質與重複 → `match.py` 配對建築 → `library.py` 寫出素材庫 → `coverage.py` 報告。
+
+- **新增來源**：繼承 `providers/base.py` 的 `ImageProvider`，實作 `near(area)` 與 `named(query)`，回傳 `photo()` 紀錄，登記到 `PROVIDERS`，並在 `licenses.py` 加入平台條款的依據。下載只允許 provider 宣告的 `hosts`。
+- **授權**：`licenses.py` 是唯一的判定處，採白名單。名稱與網址不一致、標記有疑義或不認得時，五個旗標都是 `false`。
+- **配對**：每個結果都有方法與信心值，0.5 以上才計入覆蓋率。地標名稱優先；有方向時沿視線找第一棟建築；只是距離近則列為候選，不計入。
+- **工具結果與人工決定分開**：`library.json` 每次重寫，`corrections.json` 只由人工審核寫入，合併發生在讀取時。
+- **交接**：`manifest.json` 就是 `tools/image-analysis` 的輸入格式，只含可用且允許 AI 分析的照片。
+- **Photo Review**（`review.py`）：只監聽 127.0.0.1，檢查 Host 與 Origin；第三方文字一律以純文字顯示。
 
 ## 引擎（`src/`）
 
