@@ -1,0 +1,19 @@
+{
+  "frame": [
+    128,
+    160
+  ],
+  "idle": 2,
+  "walk": 6,
+  "height": 2.4,
+  "anchor": 0.2338,
+  "sprites": [
+    "player",
+    "student",
+    "office",
+    "auntie",
+    "uncle",
+    "grandma",
+    "casual"
+  ]
+}
