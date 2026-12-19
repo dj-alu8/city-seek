@@ -14,6 +14,7 @@ import { Minimap } from '../ui/Minimap';
 import { fetchJson, loadPackage, type MapPackage, type Travel } from '../world/MapPackage';
 import { placeName } from '../world/places';
 import { World } from '../world/World';
+import { Governor } from './Governor';
 import { Input } from './input';
 import { QUALITY, saveQuality, type Quality, type QualityName } from './quality';
 
@@ -52,6 +53,7 @@ export class Game {
   private busy = false;
   private target: Target | null = null;
   private frameMs: number[] = [];
+  private governor = new Governor();
 
   private constructor(private host: HTMLElement, quality: QualityName, private sheets: SpriteSheets) {
     this.quality = QUALITY[quality];
@@ -85,7 +87,7 @@ export class Game {
       await this.build(map, travel.x ?? spawn.x, travel.z ?? spawn.z, spawn.facing);
       this.rig.set(spawn.quarter ?? 0, this.rig.view);
       this.rig.snap(this.stage!.player.x, this.stage!.player.z);
-      this.open(first ? startTime : this.hour);
+      await this.open(first ? startTime : this.hour);
     } catch (error) {
       console.error(error);
       this.hud.fail(error instanceof Error ? error.message : '地圖載入失敗');
@@ -107,7 +109,7 @@ export class Game {
       this.pipeline.dispose();
       this.openPipeline();
       await this.build(map, x, z, heading);
-      this.open(this.hour);
+      await this.open(this.hour);
     } catch (error) {
       console.error(error);
       this.hud.fail('無法套用這個畫質');
@@ -132,7 +134,7 @@ export class Game {
       busy: this.busy, dialogue: this.hud.dialogue.open, target: this.target && targetName(this.target),
       calls: info.render.calls, triangles: info.render.triangles,
       geometries: info.memory.geometries, textures: info.memory.textures,
-      atlas: s.world.atlas.usage, frameMs: this.frameMs,
+      scale: this.governor.scale, atlas: s.world.atlas.usage, frameMs: this.frameMs,
     };
   }
 
@@ -146,6 +148,7 @@ export class Game {
 
   private openPipeline(): void {
     this.pipeline = new Pipeline(this.host, this.quality);
+    this.governor = new Governor();
     this.input?.dispose();
     this.input = new Input(this.pipeline.renderer.domElement, {
       rotate: (step) => this.rig.rotate(step),
@@ -168,7 +171,7 @@ export class Game {
     environment.setRange(map.meta.radius);
     const player = new Player(new Figure(this.sheets.sheet, sprite, x, z), world.collision);
     player.place(x, z, heading);
-    const traffic = new Traffic(map.traffic, map.meta.radius + 45, map.meta.seed, world.tiles, world.material, this.quality.traffic);
+    const traffic = new Traffic(map.traffic, map.meta.radius + 45, map.meta.seed, world.tiles, world.materials.colored, this.quality.traffic);
     // Vehicles add their own tiles to the atlas.
     world.atlas.finish();
     const blobs = new Blobs(world.dot, 64);
@@ -177,10 +180,11 @@ export class Game {
     this.rig.snap(player.x, player.z);
   }
 
-  private open(hour: number): void {
-    const { map, minimap } = this.stage!;
+  private async open(hour: number): Promise<void> {
+    const { map, minimap, scene } = this.stage!;
     this.setHour(hour);
     this.hud.enter(map.meta, minimap);
+    await this.pipeline.prepare(scene, this.rig.camera);
     this.draw(0);
     this.hud.loaded();
     this.busy = false;
@@ -200,15 +204,18 @@ export class Game {
 
   private resize(): void {
     this.rig.resize(innerWidth, innerHeight);
-    this.pipeline.resize(innerWidth, innerHeight);
+    this.pipeline.resize(innerWidth, innerHeight, this.governor.scale);
   }
 
   private frame = (now: number): void => {
     requestAnimationFrame(this.frame);
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const since = now - this.last;
+    const dt = Math.min(0.05, since / 1000);
     this.last = now;
-    if (!this.stage || this.busy) return;
+    if (!this.stage || this.busy) return this.governor.pause();
     const start = performance.now();
+    // Changing the size clears the canvas, so it happens just before a frame is drawn.
+    if (this.governor.frame(since, this.frameMs.at(-1) ?? 0)) this.resize();
     this.draw(dt);
     this.frameMs.push(performance.now() - start);
     if (this.frameMs.length > 240) this.frameMs.shift();

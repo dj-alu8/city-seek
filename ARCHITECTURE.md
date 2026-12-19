@@ -70,13 +70,22 @@ GeoJSON 的座標是本地公尺，不是經緯度（`crs` 有註明），這樣
 
 ### 渲染重點
 
-- **建築**：每 60 m chunk 合併成一個本體 mesh 與一個細節 mesh（遠處或低畫質時不畫細節），全部共用一個材質與一張執行時繪製的 atlas。
+- **建築**：每 60 m chunk 合併成一個本體 mesh 與一個細節 mesh（遠處或低畫質時不畫細節），全部共用一套 shader 與一張執行時繪製的 atlas。
 - **遮擋**：每棟建築的透明度存在一張小 DataTexture，中、高畫質用 alpha-to-coverage，低畫質沒有多重取樣而改用 dither。因此不必拆開 mesh，也沒有透明排序問題。
 - **街道物件**：每種物件一個 InstancedMesh。
 - **地面**：平面圖層依 `renderOrder` 疊放，不靠高度差避免閃爍。
 - **陰影**：只在光源移動或畫面範圍改變時更新；角色使用 blob 陰影。
 - **畫布不透明**：任何圖層都不可降低畫布的 alpha，否則網頁底色會透進畫面。自訂混合模式必須保留目的端 alpha，e2e 會檢查。
 - **畫質**：低、中、高三段。桌機預設高，手機依 CPU 核心數預設中或低。
+
+### 流暢度
+
+- **三個材質、同一套 shader**：單一 mesh、instanced、帶個別顏色的 instanced 各用一個材質。共用一個材質時，three.js 每次切換種類都要重新查找 program。
+- **頂點格式**：`MeshBuilder` 直接寫入 typed array，每個頂點 40 bytes。新增屬性時先考慮能否放進現有欄位。
+- **shader 編譯**：載入畫面消失前以 `compileAsync` 完成，避免第一格卡住。
+- **自動解析度**（`core/Governor.ts`）：GPU 跟不上時分段降到最低 60 %，穩定後試著調回。若降低沒有幫助（例如省電模式鎖 30 fps）或瓶頸在 JavaScript，就維持原解析度。
+
+**為什麼沒有 WASM**：在 CPU 降速 4 倍的手機模擬中，每格 JavaScript 約 2 ms，其中最重的自有運算（點在多邊形內判定）約 0.14 ms，其餘大多是 three.js 與 WebGL 呼叫，WASM 一樣得經過 JavaScript 才能呼叫。等到有大量 NPC 尋路、物理模擬，或在執行時生成大範圍地圖時再評估，並先以 profiler 確認瓶頸在運算。
 
 ### 角色圖
 

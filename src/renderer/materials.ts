@@ -64,10 +64,10 @@ export function patchWorld(shader: Shader): void {
 }
 
 /**
- * The single material used by buildings, signs and street objects. See-through parts cover only some of the samples of
+ * The material used by buildings, signs and street objects. See-through parts cover only some of the samples of
  * each pixel, which needs no sorting; without multisampling they fall back to a dot pattern.
  */
-export function createWorldMaterial(map: Texture, multisampled: boolean): MeshLambertMaterial {
+function createWorldMaterial(map: Texture, multisampled: boolean): MeshLambertMaterial {
   const material = new MeshLambertMaterial({ map });
   if (multisampled) {
     material.alphaToCoverage = true;
@@ -77,12 +77,12 @@ export function createWorldMaterial(map: Texture, multisampled: boolean): MeshLa
   material.onBeforeCompile = (shader) => {
     patchWorld(shader);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 aTint; attribute vec4 aInfo; varying vec3 vTint; varying vec3 vInfo;')
+      .replace('#include <common>', '#include <common>\nattribute vec4 aTint; attribute vec3 aInfo; varying vec3 vTint; varying vec3 vInfo;')
       .replace('#include <color_vertex>', /* glsl */ `
         #include <color_vertex>
-        vTint = aTint; vInfo = aInfo.xyz;
+        vTint = aTint.rgb; vInfo = aInfo;
         #ifdef USE_INSTANCING_COLOR
-          vTint *= mix(vec3(1.0), instanceColor.rgb, aInfo.w);
+          vTint *= mix(vec3(1.0), instanceColor.rgb, aTint.w);
         #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform sampler2D uMask; uniform sampler2D uFade; varying vec3 vTint; varying vec3 vInfo;')
@@ -111,6 +111,16 @@ export function createWorldMaterial(map: Texture, multisampled: boolean): MeshLa
       .replace('#include <color_fragment>', '');
   };
   return material;
+}
+
+/**
+ * The same look for single meshes, instances and instances with their own colour. A material shared between them makes
+ * three.js look up its shader again at every change from one kind to the next, in every frame.
+ */
+export interface WorldMaterials { single: MeshLambertMaterial; instanced: MeshLambertMaterial; colored: MeshLambertMaterial }
+export function createWorldMaterials(map: Texture, multisampled: boolean): WorldMaterials {
+  const make = () => createWorldMaterial(map, multisampled);
+  return { single: make(), instanced: make(), colored: make() };
 }
 
 const colors = new Map<string, [number, number, number]>();

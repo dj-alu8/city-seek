@@ -1,4 +1,4 @@
-import { BufferGeometry, CylinderGeometry, Float32BufferAttribute, IcosahedronGeometry, Matrix4, ShapeUtils, SphereGeometry, Vector2, Vector3 } from 'three';
+import { BufferAttribute, BufferGeometry, CylinderGeometry, IcosahedronGeometry, Matrix4, ShapeUtils, SphereGeometry, Vector2, Vector3 } from 'three';
 import type { Vec } from '../core/math';
 import type { Region } from './Atlas';
 import { linear } from './materials';
@@ -23,16 +23,26 @@ function shape(key: string, make: () => BufferGeometry): BufferGeometry {
   return s;
 }
 
+/** Vertex data in the compact form the GPU reads: 40 bytes each. `normal` is padded to four bytes; `tint` ends with the instance share. */
+interface Vertices { position: Float32Array; normal: Int8Array; uv: Uint16Array; tint: Uint16Array; info: Float32Array }
+
+function reserve(count: number, old?: Vertices): Vertices {
+  const v = {
+    position: new Float32Array(count * 3), normal: new Int8Array(count * 4), uv: new Uint16Array(count * 2),
+    tint: new Uint16Array(count * 4), info: new Float32Array(count * 3),
+  };
+  if (old) for (const key of Object.keys(v) as (keyof Vertices)[]) v[key].set(old[key]);
+  return v;
+}
+
 /** Collects faces for one draw call. Positions pass through a local frame, so props can be built at their own origin. */
 export class MeshBuilder {
   /** Building id written into every vertex; 0 = not a building. */
   id = 0;
-  private position: number[] = [];
-  private normal: number[] = [];
-  private uv: number[] = [];
-  private tint: number[] = [];
-  private info: number[] = [];
-  private index: number[] = [];
+  private count = 0;
+  private data = reserve(256);
+  private index = new Uint32Array(512);
+  private indices = 0;
   private ox = 0;
   private oy = 0;
   private oz = 0;
@@ -55,16 +65,41 @@ export class MeshBuilder {
   }
 
   get empty(): boolean {
-    return !this.index.length;
+    return !this.indices;
   }
 
   private vertex(p: P3, n: P3, u: number, v: number, c: readonly number[], glow: number, ao: number, instance: number): void {
     const { cos, sin } = this;
-    this.position.push(this.ox + p[0] * cos + p[2] * sin, this.oy + p[1], this.oz - p[0] * sin + p[2] * cos);
-    this.normal.push(n[0] * cos + n[2] * sin, n[1], -n[0] * sin + n[2] * cos);
-    this.uv.push(u, v);
-    this.tint.push(c[0]!, c[1]!, c[2]!);
-    this.info.push(this.id, glow, ao, instance);
+    if (this.count === this.data.info.length / 3) this.data = reserve(this.count * 2, this.data);
+    const { position, normal, uv, tint, info } = this.data;
+    const i = this.count++;
+    const [i2, i3, i4] = [i * 2, i * 3, i * 4];
+    position[i3] = this.ox + p[0] * cos + p[2] * sin;
+    position[i3 + 1] = this.oy + p[1];
+    position[i3 + 2] = this.oz - p[0] * sin + p[2] * cos;
+    normal[i4] = Math.round((n[0] * cos + n[2] * sin) * 127);
+    normal[i4 + 1] = Math.round(n[1] * 127);
+    normal[i4 + 2] = Math.round((-n[0] * sin + n[2] * cos) * 127);
+    uv[i2] = Math.round(u * 65535);
+    uv[i2 + 1] = Math.round(v * 65535);
+    tint[i4] = Math.round(c[0]! * 65535);
+    tint[i4 + 1] = Math.round(c[1]! * 65535);
+    tint[i4 + 2] = Math.round(c[2]! * 65535);
+    tint[i4 + 3] = Math.round(instance * 65535);
+    info[i3] = this.id;
+    info[i3 + 1] = glow;
+    info[i3 + 2] = ao;
+  }
+
+  private triangle(a: number, b: number, c: number): void {
+    if (this.indices + 3 > this.index.length) {
+      const more = new Uint32Array(this.index.length * 2);
+      more.set(this.index);
+      this.index = more;
+    }
+    this.index[this.indices++] = a;
+    this.index[this.indices++] = b;
+    this.index[this.indices++] = c;
   }
 
   /** Corners as seen from the front: bottom-left, bottom-right, top-right, top-left. */
@@ -78,13 +113,14 @@ export class MeshBuilder {
     const n: P3 = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     const len = Math.hypot(...n) || 1;
     for (let i = 0; i < 3; i++) n[i]! /= len;
-    const base = this.position.length / 3;
+    const base = this.count;
     const [glow, inst] = [paint.glow ?? 0, paint.instance ?? 0];
     this.vertex(bl, n, u0, v0, c, glow, lo, inst);
     this.vertex(br, n, u1, v0, c, glow, lo, inst);
     this.vertex(tr, n, u1, v1, c, glow, hi, inst);
     this.vertex(tl, n, u0, v1, c, glow, hi, inst);
-    this.index.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    this.triangle(base, base + 1, base + 2);
+    this.triangle(base, base + 2, base + 3);
   }
 
   /** Outside face of the wall a→b, where the building lies on the inner side of a positive-area ring. */
@@ -117,7 +153,7 @@ export class MeshBuilder {
     const u = (u0 + u1) / 2;
     const v = (v0 + v1) / 2;
     const c = linear(paint.color ?? '#ffffff');
-    const base = this.position.length / 3;
+    const base = this.count;
     const n: P3 = [0, down ? -1 : 1, 0];
     for (const p of ring) this.vertex([p[0], y, p[1]], n, u, v, c, paint.glow ?? 0, paint.ao?.[0] ?? 1, 0);
     for (const tri of ShapeUtils.triangulateShape(ring.map((p) => new Vector2(p[0], p[1])), [])) {
@@ -125,8 +161,8 @@ export class MeshBuilder {
       const [a, b, d] = [ring[i]!, ring[j]!, ring[k]!];
       // Positive area in (x, z) points down in a y-up world.
       const up = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]) < 0;
-      if (up !== down) this.index.push(base + i, base + j, base + k);
-      else this.index.push(base + i, base + k, base + j);
+      if (up !== down) this.triangle(base + i, base + j, base + k);
+      else this.triangle(base + i, base + k, base + j);
     }
   }
 
@@ -160,7 +196,7 @@ export class MeshBuilder {
     const p = g.getAttribute('position');
     const n = g.getAttribute('normal');
     const uv = g.getAttribute('uv');
-    const base = this.position.length / 3;
+    const base = this.count;
     const v3 = new Vector3();
     const normalMatrix = m.clone().invert().transpose();
     g.computeBoundingBox();
@@ -173,25 +209,25 @@ export class MeshBuilder {
       v3.fromBufferAttribute(n, i).transformDirection(normalMatrix);
       this.vertex(at, v3.toArray() as P3, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * uv.getY(i), c, paint.glow ?? 0, lo + (hi - lo) * t, paint.instance ?? 0);
     }
-    if (g.index) for (let i = 0; i < g.index.count; i++) this.index.push(base + g.index.getX(i));
-    else for (let i = 0; i < p.count; i++) this.index.push(base + i);
+    const corner = (i: number) => base + (g.index ? g.index.getX(i) : i);
+    for (let i = 0; i < (g.index ?? p).count; i += 3) this.triangle(corner(i), corner(i + 1), corner(i + 2));
   }
 
   build(): BufferGeometry {
     const g = new BufferGeometry();
-    g.setAttribute('position', new Float32BufferAttribute(this.position, 3));
-    g.setAttribute('normal', new Float32BufferAttribute(this.normal, 3));
-    g.setAttribute('uv', new Float32BufferAttribute(this.uv, 2));
-    g.setAttribute('aTint', new Float32BufferAttribute(this.tint, 3));
-    g.setAttribute('aInfo', new Float32BufferAttribute(this.info, 4));
-    g.setIndex(this.index);
+    const n = this.count;
+    const { position, normal, uv, tint, info } = this.data;
+    g.setAttribute('position', new BufferAttribute(position.slice(0, n * 3), 3));
+    g.setAttribute('normal', new BufferAttribute(normal.slice(0, n * 4), 4, true));
+    g.setAttribute('uv', new BufferAttribute(uv.slice(0, n * 2), 2, true));
+    g.setAttribute('aTint', new BufferAttribute(tint.slice(0, n * 4), 4, true));
+    g.setAttribute('aInfo', new BufferAttribute(info.slice(0, n * 3), 3));
+    const index = this.index.subarray(0, this.indices);
+    g.setIndex(new BufferAttribute(n < 65536 ? Uint16Array.from(index) : index.slice(), 1));
     g.computeBoundingSphere();
-    this.position = [];
-    this.normal = [];
-    this.uv = [];
-    this.tint = [];
-    this.info = [];
-    this.index = [];
+    this.data = reserve(256);
+    this.index = new Uint32Array(512);
+    this.count = this.indices = 0;
     return g;
   }
 }

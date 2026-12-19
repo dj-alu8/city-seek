@@ -277,6 +277,10 @@ export class Tiles {
 }
 
 function fitText(g: Ctx, text: string, x: number, y: number, width: number, size: number): void {
+  g.font = `900 ${size}px ${FONT}`;
+  // Text width grows with its size, so one measurement gives a start just above the answer.
+  const full = g.measureText(text).width;
+  if (full > width) size = Math.min(size, Math.max(8, Math.ceil((size * width) / full)) + 1);
   do g.font = `900 ${size}px ${FONT}`;
   while (g.measureText(text).width > width && --size > 8);
   g.fillText(text, x, y);

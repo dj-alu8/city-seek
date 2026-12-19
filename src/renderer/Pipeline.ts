@@ -73,14 +73,22 @@ export class Pipeline {
     host.prepend(this.renderer.domElement);
   }
 
-  resize(width: number, height: number): void {
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.quality.pixelRatio));
+  /** `scale` is the share of the resolution that the quality level allows. */
+  resize(width: number, height: number, scale = 1): void {
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.quality.pixelRatio) * scale);
     this.renderer.setSize(width, height);
     this.release();
     if (!this.quality.ssao) return;
     const size = this.renderer.getDrawingBufferSize(new Vector2());
     this.color = new WebGLRenderTarget(size.x, size.y, { type: HalfFloatType, samples: 4, depthTexture: new DepthTexture(size.x, size.y, UnsignedIntType) });
     this.ao = new WebGLRenderTarget(Math.ceil(size.x / 2), Math.ceil(size.y / 2), { format: RedFormat, type: UnsignedByteType, depthBuffer: false });
+  }
+
+  /** Compiles shaders in the background, so that the first frame does not freeze the page. */
+  async prepare(scene: Scene, camera: OrthographicCamera): Promise<void> {
+    // The output format is part of a shader, so compile for the target that will be drawn to.
+    this.renderer.setRenderTarget(this.color);
+    await this.renderer.compileAsync(scene, camera);
   }
 
   render(scene: Scene, camera: OrthographicCamera): void {

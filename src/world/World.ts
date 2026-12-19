@@ -4,7 +4,7 @@ import { CollisionWorld } from '../collision/CollisionWorld';
 import { centroid, damp, type Vec } from '../core/math';
 import type { Quality } from '../core/quality';
 import { Atlas } from '../renderer/Atlas';
-import { createWorldMaterial, FadeTable, shared, softDot } from '../renderer/materials';
+import { createWorldMaterials, FadeTable, shared, softDot, type WorldMaterials } from '../renderer/materials';
 import { MeshBuilder } from '../renderer/MeshBuilder';
 import { Tiles } from '../renderer/tiles';
 import { buildBuilding, type StationSign } from './buildings';
@@ -30,7 +30,7 @@ export class World {
   readonly collision: CollisionWorld;
   readonly atlas: Atlas;
   readonly tiles: Tiles;
-  readonly material: Material;
+  readonly materials: WorldMaterials;
   readonly dot: Texture = softDot();
   private fade = new FadeTable();
   private chunks: Chunk[] = [];
@@ -43,7 +43,7 @@ export class World {
   private constructor(readonly map: MapPackage, private quality: Quality) {
     this.atlas = new Atlas(quality.atlasScale);
     this.tiles = new Tiles(this.atlas);
-    this.material = createWorldMaterial(this.atlas.color, quality.antialias);
+    this.materials = createWorldMaterials(this.atlas.color, quality.antialias);
     this.collision = CollisionWorld.fromPackage(map);
     this.lamps = new SignalLamps(map.objects);
     this.group.add(this.lamps.mesh);
@@ -127,6 +127,7 @@ export class World {
       if (o instanceof InstancedMesh) o.dispose();
       for (const m of [o.material].flat() as Material[]) m.dispose();
     });
+    for (const m of Object.values(this.materials)) m.dispose();
     this.lamps.dispose();
     this.atlas.dispose();
     this.dot.dispose();
@@ -134,7 +135,7 @@ export class World {
   }
 
   private mesh(geometry: BufferGeometry, shadow: boolean): Mesh {
-    const mesh = new Mesh(geometry, this.material);
+    const mesh = new Mesh(geometry, this.materials.single);
     mesh.castShadow = shadow;
     mesh.receiveShadow = true;
     mesh.matrixAutoUpdate = false;
@@ -154,10 +155,10 @@ export class World {
     for (const objects of groups.values()) {
       const builder = new MeshBuilder(this.tiles.white);
       buildProp(builder, this.tiles, objects[0]!);
-      const mesh = new InstancedMesh(builder.build(), this.material, objects.length);
+      const colored = objects[0]!.color !== undefined;
+      const mesh = new InstancedMesh(builder.build(), colored ? this.materials.colored : this.materials.instanced, objects.length);
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.frustumCulled = false;
-      const colored = objects[0]!.color !== undefined;
       const matrices = objects.map((o) => {
         const m = new Matrix4().makeRotationY(o.rot);
         if (o.size) m.scale({ x: o.size, y: o.size, z: o.size } as never);
