@@ -1,0 +1,4 @@
+[
+  { "id": "example-1", "file": "example-1.jpg", "lat": 25.0, "lon": 121.0, "heading": 90 },
+  { "id": "example-2", "file": "example-2.jpg", "buildingId": "way/1" }
+]

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Street photo analysis",
+  "description": "One result per photo and building. Every observation is optional; leave out what the photo does not show.",
+  "type": "object",
+  "required": ["photoId", "observations"],
+  "additionalProperties": false,
+  "properties": {
+    "photoId": { "type": "string" },
+    "buildingId": { "type": "string", "description": "Only when known. Otherwise the matcher uses photo position and heading." },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "buildingColor": { "$ref": "#/$defs/color" },
+        "buildingStyle": { "$ref": "#/$defs/style" },
+        "floorCount": { "$ref": "#/$defs/count" },
+        "windowLayout": { "$ref": "#/$defs/windows" },
+        "balcony": { "$ref": "#/$defs/ratio" },
+        "storefront": { "$ref": "#/$defs/shops" },
+        "signboard": { "$ref": "#/$defs/texts" },
+        "arcade": { "$ref": "#/$defs/flag" },
+        "vegetation": { "$ref": "#/$defs/texts" },
+        "streetFurniture": { "$ref": "#/$defs/texts" },
+        "landmarkFeatures": { "$ref": "#/$defs/texts" }
+      }
+    }
+  },
+  "$defs": {
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "color": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "style": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "enum": ["walkup", "tower", "office", "hotel", "school", "shed", "exit"] }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "count": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "integer", "minimum": 1 }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "ratio": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "number", "minimum": 0, "maximum": 1 }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "flag": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "boolean" }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "windows": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "object", "required": ["type"], "additionalProperties": false, "properties": { "type": { "enum": ["slide", "grid", "bay", "ribbon", "curtain", "pair", "school", "none"] }, "spacing": { "type": "number", "minimum": 1 } } }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "shops": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "array", "items": { "type": "string" } }, "confidence": { "$ref": "#/$defs/confidence" } } },
+    "texts": { "type": "object", "required": ["value", "confidence"], "additionalProperties": false, "properties": { "value": { "type": "array", "items": { "type": "string" } }, "confidence": { "$ref": "#/$defs/confidence" } } }
+  }
+}

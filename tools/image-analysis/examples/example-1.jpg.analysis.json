@@ -1,0 +1,16 @@
+{
+  "photoId": "example-1",
+  "observations": {
+    "buildingColor": { "value": "#d8c2a6", "confidence": 0.9 },
+    "buildingStyle": { "value": "walkup", "confidence": 0.8 },
+    "floorCount": { "value": 5, "confidence": 0.95 },
+    "windowLayout": { "value": { "type": "slide", "spacing": 3.1 }, "confidence": 0.7 },
+    "balcony": { "value": 0.6, "confidence": 0.6 },
+    "storefront": { "value": ["cafe", "shutter"], "confidence": 0.7 },
+    "signboard": { "value": ["直式招牌 2 面"], "confidence": 0.6 },
+    "arcade": { "value": true, "confidence": 0.9 },
+    "vegetation": { "value": ["陽台盆栽"], "confidence": 0.5 },
+    "streetFurniture": { "value": ["機車停放"], "confidence": 0.8 },
+    "landmarkFeatures": { "value": [], "confidence": 0.5 }
+  }
+}
