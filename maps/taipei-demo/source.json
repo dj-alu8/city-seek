@@ -1,0 +1,14 @@
+{
+  "id": "taipei-demo",
+  "name": { "zh": "忠孝新生・四號出口", "en": "Zhongxiao Xinsheng, Exit 4" },
+  "lat": 25.0424584,
+  "lon": 121.5332046,
+  "radius": 150,
+  "margin": 60,
+  "seed": "taipei-demo-1",
+  "spawn": [-9, 1.5, 0],
+  "quarter": 3,
+  "startTime": 15.5,
+  "dataKind": "real",
+  "attribution": "© OpenStreetMap contributors (ODbL)"
+}

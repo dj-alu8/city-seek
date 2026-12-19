@@ -1,0 +1,10 @@
+{
+  "interactables": [
+    { "id": "back", "x": 3, "z": 8, "radius": 2.2, "label": "回程站牌", "action": { "type": "choice", "lines": ["這裡是測試街區，用來驗證地圖切換，並不是真實地點。", "要回去嗎？"], "options": [ { "label": "回到原來的地方", "travel": { "map": "taipei-demo" } }, { "label": "再逛一下", "lines": ["隨意看看吧。"] } ] } },
+    { "id": "pond", "x": -40, "z": 28, "radius": 4, "label": "小水池", "action": { "type": "dialogue", "lines": ["水面很平靜。"] } }
+  ],
+  "npcs": [
+    { "id": "tester", "name": "測試員", "sprite": "casual", "x": -4, "z": 10, "facing": 0, "radius": 2.2, "lines": ["這條街是虛構的測試資料，但用的是同一套生成流程。"] },
+    { "id": "wanderer", "name": "路人", "sprite": "auntie", "x": -20, "z": 6, "path": [[-40, 6], [0, 6]], "speed": 1, "radius": 2, "lines": ["這裡的店都是編出來的喔。"] }
+  ]
+}

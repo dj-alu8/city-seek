@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "taipei-demo",
+  "name": {
+    "zh": "忠孝新生・四號出口",
+    "en": "Zhongxiao Xinsheng, Exit 4"
+  },
+  "dataKind": "real",
+  "origin": {
+    "lat": 25.0424584,
+    "lon": 121.5332046
+  },
+  "radius": 150,
+  "margin": 60,
+  "seed": "taipei-demo-1",
+  "spawn": {
+    "x": -9,
+    "z": 1.5,
+    "facing": 0,
+    "quarter": 3
+  },
+  "startTime": 15.5,
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "osm": {
+    "source": "overpass-api.de",
+    "timestamp": "2026-12-19T08:24:04Z"
+  },
+  "stats": {
+    "volumes": 189,
+    "roads": 60,
+    "objects": 853,
+    "floorSources": {
+      "osm": 173,
+      "procedural": 16
+    },
+    "walkableRatio": 0.991
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "buildings": {
+    "way/229029588": {
+      "rooftop": { "value": ["stairhouse", "garden"], "note": "校方文件提到設計館設有生態露臺；露臺的實際樣式未經照片確認" }
+    },
+    "way/815912863": {
+      "features": { "value": ["strings"], "note": "報導：立面以弦樂器為意象。https://www.bella.tw/articles/travel&foodies/35752；線條比例為風格化詮釋" },
+      "balcony": { "value": 0, "note": "讓弦線立面保持完整" }
+    },
+    "way/206812297": {
+      "rooftop": { "value": ["machinery"], "note": "分段量體（4 至 23 層）來自 OSM building:part；外牆材質查無可靠資料，維持程序化" }
+    }
+  },
+  "objects": {
+    "add": [
+      { "type": "greenGate", "x": -9.0, "z": -39.5, "rot": -1.5708, "length": 8, "note": "北科大「綠色大門」植生牆，位置為 OSM 節點。https://www.cw.com.tw/article/5121023" }
+    ],
+    "remove": []
+  },
+  "areas": []
+}

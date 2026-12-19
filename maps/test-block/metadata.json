@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "test-block",
+  "name": {
+    "zh": "測試街區",
+    "en": "Test block"
+  },
+  "dataKind": "test",
+  "origin": {
+    "lat": 0.0,
+    "lon": 0.0
+  },
+  "radius": 60,
+  "margin": 40,
+  "seed": "test-block-1",
+  "spawn": {
+    "x": 0,
+    "z": 9,
+    "facing": 0,
+    "quarter": 0
+  },
+  "startTime": 17.6,
+  "attribution": "虛構測試資料，不是真實地點",
+  "osm": {
+    "source": "synthetic test data",
+    "timestamp": null
+  },
+  "stats": {
+    "volumes": 8,
+    "roads": 2,
+    "objects": 149,
+    "floorSources": {
+      "osm": 8
+    },
+    "walkableRatio": 1.0
+  }
+}
