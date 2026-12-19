@@ -51,6 +51,29 @@ export class Minimap {
     }
   }
 
+  /** The whole city, north up; squares the player has not been near stay under paper. */
+  overview(canvas: HTMLCanvasElement, cell: number, unknown: Iterable<[number, number]>, marks: readonly { x: number; z: number }[], player: { x: number; z: number }): void {
+    const g = canvas.getContext('2d')!;
+    const size = canvas.width;
+    const k = size / 2 / this.half;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(this.plan, 0, 0, size, size);
+    g.setTransform(k, 0, 0, k, size / 2, size / 2);
+    g.fillStyle = '#d9c49d';
+    for (const [i, j] of unknown) g.fillRect(i * cell - 0.1, j * cell - 0.1, cell + 0.2, cell + 0.2);
+    const dot = (x: number, z: number, r: number, color: string) => {
+      g.beginPath();
+      g.arc(x, z, r, 0, Math.PI * 2);
+      g.fillStyle = color;
+      g.fill();
+      g.lineWidth = 1.2;
+      g.strokeStyle = '#fffaf0';
+      g.stroke();
+    };
+    for (const m of marks) dot(m.x, m.z, 3.6, '#e3a032');
+    dot(player.x, player.z, 4.4, '#c9503f');
+  }
+
   draw(x: number, z: number, heading: number, yaw: number, people: readonly { x: number; z: number }[]): void {
     const g = this.canvas.getContext('2d')!;
     const size = this.canvas.width;

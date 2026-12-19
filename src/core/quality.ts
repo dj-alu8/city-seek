@@ -1,3 +1,5 @@
+import { storage } from './storage';
+
 export type QualityName = 'low' | 'medium' | 'high';
 
 export interface Quality {
@@ -21,22 +23,12 @@ export const QUALITY: Record<QualityName, Quality> = {
 const KEY = 'virtual-map.quality';
 
 export function initialQuality(requested: string | null): QualityName {
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem(KEY);
-  } catch {
-    // Storage can be blocked; the device default is fine.
-  }
-  for (const name of [requested, saved]) if (name && name in QUALITY) return name as QualityName;
+  for (const name of [requested, storage.get(KEY)]) if (name && name in QUALITY) return name as QualityName;
   const touch = matchMedia('(pointer: coarse)').matches;
   if (!touch) return 'high';
   return (navigator.hardwareConcurrency ?? 4) >= 6 ? 'medium' : 'low';
 }
 
 export function saveQuality(name: QualityName): void {
-  try {
-    localStorage.setItem(KEY, name);
-  } catch {
-    // Not being able to remember the choice is harmless.
-  }
+  storage.set(KEY, name);
 }

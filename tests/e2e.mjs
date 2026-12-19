@@ -31,6 +31,7 @@ let failed = 0;
 
 async function open(options, query = '') {
   const page = await browser.newPage(options);
+  page.setDefaultTimeout(10_000);
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
   page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(ORIGIN + BASE) && problems.push(`outside request: ${r.url()}`));
@@ -274,6 +275,182 @@ await check('an unknown map gives a readable message', async () => {
 });
 await desktop.close();
 
+/** Starts a quest from the notebook the way a player does, and reads what it says. */
+async function startQuest(page, id) {
+  const title = await page.evaluate((id) => game.inspect.hunt.log.book.quests.find((q) => q.id === id).title, id);
+  if (!(await page.locator('.book').isVisible())) await page.locator('.quest').click();
+  await page.locator('.book .row', { has: page.getByText(title, { exact: true }) }).getByRole('button').click();
+  await readOn(page);
+}
+/** Presses the action key until the conversation is over. */
+async function readOn(page) {
+  await page.waitForFunction(() => game.state.dialogue);
+  for (let i = 0; i < 20 && (await state(page)).dialogue; i++) await page.keyboard.press('KeyF');
+  assert.equal((await state(page)).dialogue, false);
+}
+const frames = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+/** Stands where the current stage can be solved and presses the action key. */
+async function solveStage(page) {
+  const stage = await page.evaluate(() => {
+    const { log, query } = game.inspect.hunt;
+    const s = log.stage;
+    if (s.photo) return { photo: s.photo, spots: query.reach.spots(s.photo.x, s.photo.z, 1.5).slice(0, 1) };
+    const e = query.world.get(s.target);
+    return { target: s.target, spots: query.approach(e, 2).filter((_, i) => i % 3 === 0) };
+  });
+  for (const [x, z] of stage.spots) {
+    await place(page, x, z, stage.photo?.quarter ?? 0);
+    await frames(page);
+    if (stage.photo || (await page.evaluate(() => game.target?.spot?.entity.id)) === stage.target) return page.keyboard.press('KeyF');
+  }
+  throw new Error(`nowhere to search ${stage.target}`);
+}
+const takeTreasure = async (page) => {
+  await page.locator('.treasure').waitFor();
+  await page.keyboard.press('KeyF');
+  await page.waitForFunction(() => !game.state.finding);
+};
+
+const hunter = await open({ viewport: { width: 1280, height: 800 } }, 'quality=medium');
+await check('the notebook opens with N, offers the open quests and locks the rest', async () => {
+  await hunter.keyboard.press('KeyN');
+  assert.equal(await hunter.locator('.book').isVisible(), true);
+  assert.equal(await hunter.locator('.book .row button').count(), 2);
+  const { x, z } = await state(hunter);
+  await hunter.keyboard.down('KeyW');
+  await frames(hunter);
+  await hunter.keyboard.up('KeyW');
+  const now = await state(hunter);
+  assert(Math.hypot(now.x - x, now.z - z) < 0.05, 'the player walked behind the notebook');
+  await hunter.screenshot({ path: join(SHOTS, 'notebook.png') });
+  await hunter.keyboard.press('Escape');
+  assert.equal(await hunter.locator('.book').isVisible(), false);
+});
+
+await check('a riddle can be started, missed, hinted at and solved', async () => {
+  await startQuest(hunter, 'third-tree');
+  assert.match(await hunter.locator('.quest').innerText(), /第三棵樹/);
+  // The first tree is a fair guess, and wrong.
+  const first = await hunter.evaluate(() => {
+    const { query, log } = game.inspect.hunt;
+    const t = query.world.get(log.stage.target);
+    const other = query.world.ofType('tree').filter((e) => e !== t).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))[0];
+    return query.approach(other, 1.2)[0];
+  });
+  await place(hunter, ...first, 0);
+  await hunter.waitForFunction(() => game.state.target?.startsWith('搜尋'));
+  await hunter.keyboard.press('KeyF');
+  await hunter.locator('.toast', { hasText: '什麼都沒有' }).waitFor();
+  await hunter.screenshot({ path: join(SHOTS, 'hunt-miss.png') });
+  await hunter.keyboard.press('KeyN');
+  await hunter.getByRole('button', { name: /看提示/ }).click();
+  assert.equal(await hunter.locator('.hints li').count(), 1);
+  await hunter.keyboard.press('Escape');
+  await solveStage(hunter);
+  await readOn(hunter);
+  await hunter.waitForFunction(() => game.inspect.stage.discovery.running);
+  await hunter.locator('.treasure').waitFor();
+  await hunter.screenshot({ path: join(SHOTS, 'treasure.png') });
+  await hunter.keyboard.press('KeyF');
+  await hunter.waitForFunction(() => !game.state.finding);
+  assert.deepEqual(await hunter.evaluate(() => game.inspect.hunt.save.souvenirs), ['leaf']);
+});
+
+await check('a photo has to match both the place and the direction', async () => {
+  await hunter.keyboard.press('KeyN');
+  await startQuest(hunter, 'cold-drink');
+  const shot = await hunter.evaluate(() => game.inspect.hunt.log.stage.photo);
+  await hunter.keyboard.press('KeyN');
+  // The picture shows the scene, not an empty canvas.
+  const shades = await hunter.locator('.photo').evaluate((c) => new Set(c.getContext('2d').getImageData(0, 0, c.width, c.height).data).size);
+  assert(shades > 60, `only ${shades} shades`);
+  await hunter.screenshot({ path: join(SHOTS, 'photo.png') });
+  await hunter.keyboard.press('Escape');
+  await place(hunter, shot.x, shot.z, (shot.quarter + 1) % 4);
+  await hunter.waitForFunction(() => game.state.target === '在這裡比對照片');
+  await hunter.keyboard.press('KeyF');
+  await hunter.locator('.toast', { hasText: '方向' }).waitFor();
+  await solveStage(hunter);
+  await readOn(hunter);
+  await takeTreasure(hunter);
+});
+
+await check('taking a photo leaves the running game as it was', async () => {
+  const same = await hunter.evaluate(() => {
+    const { stage, hunt } = game.inspect;
+    const look = () => JSON.stringify([game.state.hour, game.state.x, game.state.z, game.state.yaw, stage.player.figure.mesh.visible, stage.traffic.group.visible]);
+    const before = look();
+    for (const q of hunt.log.book.quests) for (const s of q.stages) if (s.photo) game.photo({ ...s.photo, span: s.photo.span + 0.5 });
+    return before === look();
+  });
+  assert(same);
+});
+
+await check('a chain continues after reloading the page', async () => {
+  await startQuest(hunter, 'mail');
+  await solveStage(hunter);
+  await readOn(hunter);
+  await takeTreasure(hunter);
+  await startQuest(hunter, 'guidebook');
+  await solveStage(hunter);
+  await readOn(hunter);
+  assert.equal((await state(hunter)).step, 1);
+  const before = await state(hunter);
+  await hunter.reload();
+  await ready(hunter);
+  const after = await state(hunter);
+  assert.equal(after.quest, before.quest);
+  assert.equal(after.step, 1);
+  assert(Math.hypot(after.x - before.x, after.z - before.z) < 0.1, 'the player is somewhere else');
+  while ((await state(hunter)).quest) {
+    await solveStage(hunter);
+    await readOn(hunter);
+    if (await hunter.evaluate(() => game.state.finding)) await takeTreasure(hunter);
+  }
+  assert.equal(await hunter.evaluate(() => game.inspect.hunt.save.souvenirs.length), 4);
+});
+
+await check('every other quest can be finished, generated ones included', async () => {
+  for (;;) {
+    const id = await hunter.evaluate(() => {
+      const { log } = game.inspect.hunt;
+      return log.book.quests.find((q) => !log.state(q).done && log.unlocked(q))?.id;
+    });
+    if (!id) break;
+    await startQuest(hunter, id);
+    while ((await state(hunter)).quest) {
+      await solveStage(hunter);
+      await readOn(hunter);
+      if (await hunter.evaluate(() => game.state.finding)) await takeTreasure(hunter);
+    }
+  }
+  const [done, all] = await hunter.evaluate(() => [game.inspect.hunt.log.stat('treasures'), game.inspect.hunt.log.book.quests.length]);
+  assert.equal(done, all);
+  await hunter.keyboard.press('KeyN');
+  await hunter.getByRole('tab', { name: '收藏' }).click();
+  await hunter.screenshot({ path: join(SHOTS, 'collection.png') });
+  await hunter.getByRole('tab', { name: '城市' }).click();
+  await hunter.screenshot({ path: join(SHOTS, 'city.png') });
+  await hunter.keyboard.press('Escape');
+});
+
+await check('the debug tools draw, make new quests and reset the progress', async () => {
+  await hunter.locator('.debug summary').click();
+  for (const box of await hunter.locator('.debug input').all()) await box.check();
+  await frames(hunter);
+  const drawn = await hunter.locator('.debug-view').evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v));
+  assert(drawn);
+  await hunter.screenshot({ path: join(SHOTS, 'debug.png') });
+  const ids = () => hunter.evaluate(() => game.inspect.hunt.log.book.quests.map((q) => q.id).join());
+  const before = await ids();
+  await hunter.getByRole('button', { name: '重新生成尋寶任務' }).click();
+  assert.notEqual(await ids(), before);
+  await hunter.getByRole('button', { name: '重置遊戲進度' }).click();
+  assert.equal(await hunter.evaluate(() => game.inspect.hunt.save.souvenirs.length), 0);
+});
+await hunter.close();
+
 const phone = await open(devices['iPhone 13'], 'quality=low');
 const cdp = await phone.context().newCDPSession(phone);
 const touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
@@ -303,7 +480,7 @@ await check('two fingers zoom', async () => {
 await check('touch controls stay on screen in both orientations', async () => {
   for (const size of [{ width: 390, height: 664 }, { width: 750, height: 342 }, { width: 320, height: 568 }]) {
     await phone.setViewportSize(size);
-    for (const box of await phone.locator('.tools button, .place, .corner, .stick').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON())))
+    for (const box of await phone.locator('.tools button, .place, .corner, .stick, .quest').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON())))
       assert(box.left >= 0 && box.top >= 0 && box.right <= size.width && box.bottom <= size.height, `${size.width}x${size.height}: ${JSON.stringify(box)}`);
   }
 });
@@ -314,6 +491,23 @@ await check('a tap talks to someone nearby', async () => {
   await phone.locator('.prompt').tap();
   await phone.waitForFunction(() => game.state.dialogue && document.querySelector('.dialogue p').textContent.length > 10);
   await phone.screenshot({ path: join(SHOTS, 'phone-dialogue.png') });
+});
+
+await check('the hunt fits on a phone', async () => {
+  for (let i = 0; i < 12 && (await state(phone)).dialogue; i++) await phone.locator('.dialogue p').tap();
+  await phone.locator('.quest').tap();
+  await phone.locator('.book .row button').first().tap();
+  for (let i = 0; i < 12 && (await state(phone)).dialogue; i++) await phone.locator('.dialogue p').tap();
+  await phone.screenshot({ path: join(SHOTS, 'phone-hunt.png') });
+  await phone.locator('.quest').tap();
+  for (const size of [{ width: 750, height: 342 }, { width: 320, height: 568 }, { width: 390, height: 664 }]) {
+    await phone.setViewportSize(size);
+    const box = await phone.locator('.book').evaluate((e) => ({ ...e.getBoundingClientRect().toJSON(), wide: e.querySelector('.page').scrollWidth > e.querySelector('.page').clientWidth }));
+    assert(box.left >= 0 && box.top >= 0 && box.right <= size.width && box.bottom <= size.height && !box.wide, `${size.width}x${size.height}: ${JSON.stringify(box)}`);
+  }
+  await phone.screenshot({ path: join(SHOTS, 'phone-notebook.png') });
+  await phone.getByRole('button', { name: '闔上筆記本' }).tap();
+  assert.equal(await phone.locator('.book').isVisible(), false);
 });
 
 await browser.close();

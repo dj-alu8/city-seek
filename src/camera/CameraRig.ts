@@ -13,6 +13,7 @@ export class CameraRig {
   view = 27;
   private goalYaw = this.yaw;
   private goalView = this.view;
+  private closeUp: number | null = null;
   private aspect = 1;
 
   resize(width: number, height: number): void {
@@ -39,6 +40,24 @@ export class CameraRig {
     this.goalView = clamp(view, MIN_VIEW, MAX_VIEW);
   }
 
+  /** Frames one spot at once, at any size; for taking pictures. */
+  aim(x: number, z: number, quarter: number, view: number): void {
+    this.yaw = this.goalYaw = Math.PI / 4 + (quarter * Math.PI) / 2;
+    this.view = view;
+    this.target.set(x, 0, z);
+    this.place();
+  }
+
+  /** Moves closer for a moment; null returns to the player's own zoom. */
+  focus(view: number | null): void {
+    this.closeUp = view;
+  }
+
+  /** The quarter turn the view is at, or on its way to. */
+  get quarter(): number {
+    return ((Math.round((this.goalYaw - Math.PI / 4) / (Math.PI / 2)) % 4) + 4) % 4;
+  }
+
   get turning(): boolean {
     return Math.abs(this.goalYaw - this.yaw) > 0.01;
   }
@@ -54,7 +73,7 @@ export class CameraRig {
     this.target.z += (z - this.target.z) * follow;
     this.yaw += (this.goalYaw - this.yaw) * damp(9, dt);
     if (!this.turning) this.yaw = this.goalYaw = wrapAngle(this.goalYaw);
-    this.view += (this.goalView - this.view) * damp(10, dt);
+    this.view += ((this.closeUp ?? this.goalView) - this.view) * damp(10, dt);
     this.place();
   }
 

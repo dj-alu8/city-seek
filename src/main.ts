@@ -1,15 +1,23 @@
 import './ui/style.css';
 import { Game } from './core/Game';
 import { initialQuality } from './core/quality';
+import { lastMap } from './core/storage';
 import { fetchJson } from './world/MapPackage';
 
 const query = new URLSearchParams(location.search);
 const host = document.querySelector<HTMLElement>('#app')!;
 
 try {
-  const id = query.get('map') ?? ((await fetchJson('maps/index.json')) as { default: string }).default;
+  const list = (await fetchJson('maps/index.json')) as { default: string; maps: string[] };
+  const last = lastMap();
+  // Without a map in the address, continue on the one played last.
+  const id = query.get('map') ?? (last && list.maps.includes(last) ? last : list.default);
   const game = await Game.start(host, id, initialQuality(query.get('quality')));
-  if (query.get('debug') === '1') Object.assign(window, { game });
+  if (query.get('debug') === '1') {
+    Object.assign(window, { game });
+    const { DebugOverlay } = await import('./debug/DebugOverlay');
+    new DebugOverlay(game, host);
+  }
 } catch (error) {
   console.error(error);
   const note = document.createElement('p');

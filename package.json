@@ -14,7 +14,8 @@
     "perf": "node tests/perf.mjs",
     "assets:characters": "node tools/assets/make-characters.mjs",
     "map:taipei": "python tools/map-generator/cli.py --config maps/taipei-demo/source.json",
-    "map:test": "python tools/map-generator/make_test_block.py"
+    "map:test": "python tools/map-generator/make_test_block.py",
+    "quests:taipei": "node tools/quests/generate.mjs --map taipei-demo --seed 168 --count 6 --unlock 3"
   },
   "dependencies": {
     "three": "^0.187.0"

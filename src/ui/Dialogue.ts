@@ -1,5 +1,5 @@
 import type { Choice } from '../world/MapPackage';
-import { el } from './dom';
+import { conceal, el } from './dom';
 
 /** Letters per second. */
 const SPEED = 34;
@@ -49,7 +49,7 @@ export class Dialogue {
 
   close(choice: Choice | null): void {
     if (!this.open) return;
-    this.root.hidden = true;
+    conceal(this.root);
     this.lines = [];
     this.done(choice);
   }

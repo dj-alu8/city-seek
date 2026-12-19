@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "souvenirs": [
+    { "id": "leaf", "name": "壓平的葉子書籤", "icon": "leaf", "color": "#7fa95c", "text": "夾在書裡很久了，葉脈還清清楚楚。" },
+    { "id": "stamp", "name": "沒寄出的郵票", "icon": "stamp", "color": "#c9503f", "text": "背面的膠還在，只是忘了要寄給誰。" },
+    { "id": "marble", "name": "溜滑梯的玻璃彈珠", "icon": "marble", "color": "#5f93c4", "text": "對著太陽看，裡頭有一條小小的河。" },
+    { "id": "cap", "name": "冷飲瓶蓋", "icon": "cap", "color": "#e3a032", "text": "內側印著「再來一次」。" },
+    { "id": "guidebook", "name": "街區走讀手冊", "icon": "book", "color": "#8c6a4a", "text": "每一頁都是一個轉角，最後一頁留給你寫。" },
+    { "id": "coin", "name": "撿到的紀念幣", "icon": "coin", "color": "#d9a441", "text": "一面是街道，另一面被磨得發亮。", "pool": true },
+    { "id": "bulb", "name": "小燈泡", "icon": "bulb", "color": "#f0c14b", "text": "搖一搖沒有聲音，也許還會亮。", "pool": true },
+    { "id": "key", "name": "不知道開哪裡的鑰匙", "icon": "key", "color": "#8d9aa6", "text": "試過的門都不對，這才有趣。", "pool": true },
+    { "id": "crane", "name": "傳單摺的紙鶴", "icon": "crane", "color": "#d98f7a", "text": "翅膀上還看得到半行字。", "pool": true },
+    { "id": "card", "name": "手繪明信片", "icon": "card", "color": "#7fa894", "text": "畫的是這條街，某個晴天的下午。", "pool": true }
+  ],
+  "achievements": [
+    { "id": "first", "name": "第一份寶藏", "text": "找到第一個寶藏。", "hidden": false, "when": { "stat": "treasures", "atLeast": 1 } },
+    { "id": "lens", "name": "對焦完成", "text": "完成一次照片尋寶。", "hidden": false, "when": { "stat": "photos", "atLeast": 1 } },
+    { "id": "thread", "name": "順藤摸瓜", "text": "完成一次連鎖尋寶。", "hidden": false, "when": { "stat": "chains", "atLeast": 1 } },
+    { "id": "walker", "name": "街區散步", "text": "探索四分之一個街區。", "hidden": false, "when": { "stat": "explored", "atLeast": 25 } },
+    { "id": "local", "name": "在地人", "text": "探索八成的街區。", "hidden": false, "when": { "stat": "explored", "atLeast": 80 } },
+    { "id": "sights", "name": "看過風景", "text": "發現六個地標。", "hidden": false, "when": { "stat": "landmarks", "atLeast": 6 } },
+    { "id": "sharp", "name": "一眼看穿", "text": "有三個任務一次就找對。", "hidden": true, "when": { "stat": "firstTry", "atLeast": 3 } },
+    { "id": "alone", "name": "不用提示", "text": "不看提示完成三個任務。", "hidden": true, "when": { "stat": "noHints", "atLeast": 3 } },
+    { "id": "rummage", "name": "翻遍街角", "text": "搜過十五個什麼都沒有的地方。", "hidden": true, "when": { "stat": "misses", "atLeast": 15 } },
+    { "id": "night", "name": "夜裡的收穫", "text": "在晚上找到寶藏。", "hidden": true, "when": { "stat": "night", "atLeast": 1 } }
+  ],
+  "landmarks": [
+    { "id": "exit-4", "name": "四號出口", "text": "大家約見面的地方。", "x": -3, "z": 2.2, "radius": 9 },
+    { "id": "design-hall", "name": "設計館", "text": "四號出口旁的臺北科技大學校舍。", "x": 18, "z": 7.2, "radius": 9 },
+    { "id": "green-gate", "name": "綠色大門", "text": "圍牆中間長滿植物的校門。", "x": -11.5, "z": -39.5, "radius": 10 },
+    { "id": "junction", "name": "忠孝新生路口", "text": "忠孝東路與新生南路在這裡交會。", "x": -57.5, "z": -14, "radius": 11 },
+    { "id": "park", "name": "忠孝公園", "text": "有溜滑梯、長椅和許多樹蔭。", "x": -114, "z": 68, "radius": 18 },
+    { "id": "exit-1", "name": "一號出口", "text": "路口西側，靠近小學圍牆。", "x": -135.8, "z": -29.6, "radius": 10 },
+    { "id": "exit-2", "name": "二號出口", "text": "在忠孝東路二段134巷的巷子裡。", "x": -116.2, "z": 36.6, "radius": 10 },
+    { "id": "exit-3", "name": "三號出口", "text": "藏在忠孝東路南側的街廓裡。", "x": 47.9, "z": 82.4, "radius": 11 },
+    { "id": "century", "name": "世紀貿易大樓", "text": "騎樓外站著一紅一綠的郵筒。", "x": -59, "z": 50, "radius": 10 },
+    { "id": "bus", "name": "臺北科技大學公車站", "text": "忠孝東路上的公車站。", "x": 76, "z": 18, "radius": 9 }
+  ],
+  "quests": [
+    {
+      "id": "third-tree", "mode": "riddle", "title": "第三棵樹", "difficulty": 1, "reward": "leaf",
+      "intro": "小禾撿到一張紙條，字寫得很整齊，像是怕人看不懂。",
+      "stages": [{
+        "clue": "從捷運四號出口出發，沿著校園圍牆往東走，尋找第三棵行道樹。",
+        "hints": ["小地圖邊緣的 N 是北方。面向北方時，東方在右手邊。", "樹種在忠孝東路的人行道上，離圍牆幾步遠。從出口開始數，公車站還在更前面。", "第三棵樹離四號出口大約四十公尺。走到樹旁再搜尋。"],
+        "target": "tree:37.3,8.6",
+        "where": [{ "is": "nth", "along": "wall:38.6,3.1", "from": "totem:-0.6,1.1", "toward": "east", "n": 3, "width": 8 }],
+        "found": ["樹根旁的落葉底下，壓著一個小木盒。"]
+      }]
+    },
+    {
+      "id": "mail", "mode": "riddle", "title": "吃信的雙胞胎", "difficulty": 1, "reward": "stamp",
+      "intro": "紙條背面還有一行字：「它們每天吃很多字，卻一個字也不說。」",
+      "stages": [{
+        "clue": "一紅一綠兩兄弟，站在大樓騎樓外，旁邊就是銀行。他們替別人保管心事，等人來取。",
+        "hints": ["紅的收急件，綠的收平信。你寄信的時候會找他們。", "從大路口沿著新生南路往南走，留意西側的人行道。", "他們站在世紀貿易大樓前面。"],
+        "target": "postbox:-58.2,47.1",
+        "where": [{ "is": "beside", "type": "storefront", "tag": "bank", "within": 6 }],
+        "found": ["兩個郵筒中間塞著一個沒有寫地址的信封。"]
+      }]
+    },
+    {
+      "id": "east-bench", "mode": "riddle", "title": "午後的座位", "difficulty": 2, "reward": "marble", "unlock": 1,
+      "intro": "公園裡的阿伯說，有個孩子把最寶貝的東西藏起來，後來搬家了。",
+      "stages": [{
+        "clue": "忠孝公園的溜滑梯往正東方看，十步左右有一張長椅。孩子說：「坐著就找不到。」",
+        "hints": ["忠孝公園在大路口的西南邊。", "站在溜滑梯旁，對照小地圖上的 N，先確認東方。", "坐著找不到，是因為東西在椅子下面。長椅離溜滑梯大約十公尺。"],
+        "target": "bench:-110.2,71.7",
+        "where": [{ "is": "direction", "from": "playground:-120.0,71.3", "toward": "east" }, { "is": "distance", "from": "playground:-120.0,71.3", "max": 14 }],
+        "found": ["椅面底下用膠帶黏著一個小布袋，膠帶已經黃了。"]
+      }]
+    },
+    {
+      "id": "cold-drink", "mode": "photo", "title": "這是哪裡？", "difficulty": 2, "reward": "cap", "unlock": 1,
+      "intro": "撿到一張沒有寫地點的照片。找到拍照的人站的位置，再轉到一樣的方向。",
+      "stages": [{
+        "clue": "照片裡有一個紅色的大箱子，賣的東西都是冰的。",
+        "hints": ["先認出照片裡的東西，再看影子和斑馬線的方向。", "這個地方在大路口的西邊，巷子口附近。", "位置在忠孝東路二段134巷。視角用畫面上的旋轉鈕或 Q、E 鍵調整。"],
+        "photo": { "x": -111.5, "z": 18.5, "quarter": 2, "hour": 15.5, "span": 11 },
+        "found": ["位置和角度都對上了。販賣機的取物口裡，有東西閃了一下。"]
+      }]
+    },
+    {
+      "id": "guidebook", "mode": "chain", "title": "消失的走讀手冊", "difficulty": 3, "reward": "guidebook", "unlock": 2,
+      "intro": "有人把一本街區手冊拆開，一頁一頁藏在路上。找齊它。",
+      "stages": [
+        {
+          "clue": "第一頁：旅人把行李交給我，我只收過夜的故事。我在四號出口旁邊。",
+          "hints": ["有很多小門，每扇門都有一把鎖。", "它離四號出口不到十五公尺，在出口的西邊。"],
+          "target": "locker:-12.9,2.8",
+          "where": [{ "is": "distance", "from": "totem:-0.6,1.1", "max": 15 }],
+          "found": ["置物櫃最下層沒有上鎖，裡面躺著封面和第一頁。"]
+        },
+        {
+          "clue": "第二頁：往西走到大路口。離路口最近的那個箱子，有人替它畫上了風景。",
+          "hints": ["它原本是灰色的電力設備，現在身上有山和太陽。", "在忠孝東路和新生南路的交叉口附近找，北側的人行道上。"],
+          "target": "utilityBox:-50.8,-8.7",
+          "where": [{ "is": "nearest", "to": "place:junction" }],
+          "found": ["箱子背後貼著第二頁，還夾了一張照片。"]
+        },
+        {
+          "clue": "第三頁是一張照片：圍牆在這裡變成一片葉子。站到拍照的位置，轉到一樣的方向。",
+          "hints": ["校園圍牆中間，有一道被植物蓋滿的門。", "從四號出口沿著圍牆往北走。", "站在綠色大門前面的人行道，大門要出現在畫面右上方。"],
+          "photo": { "x": -14, "z": -41, "quarter": 3, "hour": 15.5, "span": 14 },
+          "found": ["景色完全重合。照片背面寫著最後一頁的位置。"]
+        },
+        {
+          "clue": "最後一頁：從綠色大門出發，沿著圍牆這條路繼續往北，遇到的第一張長椅。",
+          "hints": ["長椅不在圍牆旁邊，在同一條人行道靠馬路的那一側。", "從大門往北大約五十公尺。"],
+          "target": "bench:-19.9,-90.3",
+          "where": [{ "is": "nth", "along": "wall:-8.7,-77.0", "from": "greenGate:-9.0,-39.5", "toward": "north", "n": 1, "width": 12 }],
+          "found": ["椅子下放著一個鐵盒，剛好裝得下整本手冊。"]
+        }
+      ]
+    }
+  ]
+}

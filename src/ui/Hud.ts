@@ -76,7 +76,7 @@ export class Hud {
       el('span', 'label', '畫質'), choices,
       el('label', 'label', '時間', { for: 'hour' }), this.slider,
       el('label', 'check', [this.auto, '時間自動流動']),
-      el('p', 'keys', '移動 WASD／方向鍵・旋轉 Q E・縮放 滾輪・互動 F'),
+      el('p', 'keys', '移動 WASD／方向鍵・旋轉 Q E・縮放 滾輪・互動 F・筆記本 N'),
     );
     const toggle = button('menu', '設定', () => {
       panel.hidden = !panel.hidden;
@@ -123,9 +123,16 @@ export class Hud {
     if (document.activeElement !== this.slider) this.slider.value = String(hour);
   }
 
-  setPrompt(name: string | null): void {
+  setPrompt(name: string | null, symbol: IconName = 'talk'): void {
     this.prompt.hidden = !name;
-    if (name && this.promptText.textContent !== name) this.promptText.textContent = name;
+    if (!name || this.promptText.textContent === name) return;
+    this.promptText.textContent = name;
+    this.prompt.querySelector('svg')!.replaceWith(icon(symbol));
+  }
+
+  /** Adds another part of the interface below the loading cover. */
+  add(...parts: HTMLElement[]): void {
+    this.cover.before(...parts);
   }
 
   loading(text: string, share: number): void {

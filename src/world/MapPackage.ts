@@ -115,6 +115,8 @@ export interface MapPackage {
   traffic: Lane[];
   interactables: Interactable[];
   npcs: Npc[];
+  /** Treasure hunt files as they were read; the quest module knows what they mean. */
+  quests: unknown[];
 }
 
 export class MapError extends Error {}
@@ -123,6 +125,7 @@ type Json = Record<string, any>;
 export type FetchJson = (path: string) => Promise<any>;
 
 const SAFE_ID = /^[a-z0-9][a-z0-9-]*$/;
+const SAFE_FILE = /^[a-z0-9][a-z0-9.-]*\.json$/;
 
 function need(ok: unknown, message: string): asserts ok {
   if (!ok) throw new MapError(message);
@@ -141,7 +144,7 @@ function open(ring: Vec[]): Vec[] {
 
 /** Turns the raw files into engine types. Throws MapError with a readable reason when a package is unusable. */
 export function parsePackage(files: {
-  metadata: Json; roads: Json; buildings: Json; appearance: Json; objects: Json; events: Json;
+  metadata: Json; roads: Json; buildings: Json; appearance: Json; objects: Json; events: Json; quests?: Json[];
 }): MapPackage {
   const meta = files.metadata as Metadata;
   need(meta?.schemaVersion === SCHEMA_VERSION, `地圖格式版本不符：需要 ${SCHEMA_VERSION}，收到 ${meta?.schemaVersion}`);
@@ -168,7 +171,7 @@ export function parsePackage(files: {
   const pack: MapPackage = {
     meta, buildings, roads: [], paths: [], walls: [], markings: [], areas: [],
     objects: files.objects.objects ?? [], colliders: files.objects.colliders ?? {}, traffic: files.objects.traffic ?? [],
-    interactables: files.events.interactables ?? [], npcs: files.events.npcs ?? [],
+    interactables: files.events.interactables ?? [], npcs: files.events.npcs ?? [], quests: files.quests ?? [],
   };
   for (const f of features(files.roads, 'roads.geojson')) {
     const p = f.properties as Json;
@@ -189,7 +192,11 @@ export async function loadPackage(id: string, fetchJson: FetchJson): Promise<Map
     get('metadata.json'), get('roads.geojson'), get('buildings.geojson'),
     get('appearance.json'), get('objects.json'), get('events.json'),
   ]);
-  return parsePackage({ metadata, roads, buildings, appearance, objects, events });
+  // Optional files are listed, so a map without them never causes a failed request.
+  const names: string[] = events.quests ?? [];
+  need(Array.isArray(names) && names.every((n) => SAFE_FILE.test(n)), 'events.quests 必須是檔名清單');
+  const quests = await Promise.all(names.map(get));
+  return parsePackage({ metadata, roads, buildings, appearance, objects, events, quests });
 }
 
 export async function fetchJson(path: string): Promise<any> {

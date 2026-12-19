@@ -1,4 +1,5 @@
 {
+  "quests": ["quests.json", "quests.generated.json"],
   "interactables": [
     { "id": "exit-4", "x": -3, "z": 2.2, "radius": 2.6, "label": "四號出口", "action": { "type": "choice", "lines": ["捷運忠孝新生站，四號出口。板南線與中和新蘆線在這裡交會。", "旁邊貼著一張手寫告示：「測試街區專車，隨時發車。」"], "options": [ { "label": "搭去測試街區", "travel": { "map": "test-block", "x": 0, "z": 9 } }, { "label": "先不要", "lines": ["還是在附近走走吧。"] } ] } },
     { "id": "green-gate", "x": -11.5, "z": -39.5, "radius": 3, "label": "綠色大門", "action": { "type": "dialogue", "lines": ["整面牆都是植物，遠看像一棵大樹。", "北科大的側門就在旁邊，可以走進校園。"] } },
@@ -8,7 +9,7 @@
     { "id": "bus", "x": 76, "z": 18, "radius": 2, "label": "公車站牌", "action": { "type": "dialogue", "lines": ["站牌寫著「臺北科技大學 (忠孝)」。", "下一班車還要一會兒。"] } }
   ],
   "npcs": [
-    { "id": "guide", "name": "小禾", "sprite": "student", "x": -6, "z": -1, "facing": 0.6, "radius": 2.2, "lines": ["你也在等人嗎？這裡是四號出口，大家都約在這。", "往北沿著圍牆走，會看到一面長滿植物的牆喔。"] },
+    { "id": "guide", "name": "小禾", "sprite": "student", "x": -6, "z": -1, "facing": 0.6, "radius": 2.2, "lines": ["你也在等人嗎？這裡是四號出口，大家都約在這。", "往北沿著圍牆走，會看到一面長滿植物的牆喔。", "對了，我撿到一張尋寶紙條，抄進你的筆記本了。點左上角的書，或按 N 打開看看。"] },
     { "id": "office", "name": "趕時間的上班族", "sprite": "office", "x": -56, "z": -20, "path": [[-56, -20], [-54.5, -74], [-52.8, -130]], "speed": 1.5, "radius": 2, "lines": ["不好意思，我快遲到了！"] },
     { "id": "auntie", "name": "買菜的阿姨", "sprite": "auntie", "x": 20, "z": 42, "path": [[20, 42.6], [60, 48.8], [100, 55]], "speed": 0.9, "radius": 2, "lines": ["騎樓底下走比較涼，下雨也不怕。"] },
     { "id": "uncle", "name": "公園裡的阿伯", "sprite": "uncle", "x": -104, "z": 66, "facing": 1.2, "radius": 2.4, "lines": ["以前這附近沒有這麼多大樓。", "傍晚再來，燈亮起來很漂亮。"] },

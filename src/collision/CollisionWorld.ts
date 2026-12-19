@@ -12,7 +12,7 @@ const key = (x: number, z: number) => Math.floor(x / CELL) * 73856093 ^ Math.flo
 /** Everything solid is a thick segment: building edges, walls, and round objects as zero-length segments. */
 export class CollisionWorld {
   private grid = new Map<number, Solid[]>();
-  private rings: Vec[][] = [];
+  private rings: { ring: Vec[]; x0: number; z0: number; x1: number; z1: number }[] = [];
   private stamp = 0;
 
   constructor(private limit = Infinity) {}
@@ -40,7 +40,9 @@ export class CollisionWorld {
   }
 
   addRing(ring: Vec[]): void {
-    this.rings.push(ring);
+    const xs = ring.map((p) => p[0]);
+    const zs = ring.map((p) => p[1]);
+    this.rings.push({ ring, x0: Math.min(...xs), z0: Math.min(...zs), x1: Math.max(...xs), z1: Math.max(...zs) });
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length]!;
       this.addSegment(a[0], a[1], b[0], b[1], 0);
@@ -72,16 +74,21 @@ export class CollisionWorld {
   }
 
   free(x: number, z: number, radius: number): boolean {
+    return this.clear(x, z, radius) && !this.inside(x, z);
+  }
+
+  /** Touches nothing solid. Says nothing about being shut in, so it only suits walks that began somewhere free. */
+  clear(x: number, z: number, radius: number): boolean {
     if (Math.hypot(x, z) + radius > this.limit + 0.05) return false;
     for (const s of this.grid.get(key(x, z)) ?? []) {
       const [px, pz] = closestOnSegment(x, z, s.ax, s.az, s.bx, s.bz);
       if (Math.hypot(x - px, z - pz) < radius + s.r) return false;
     }
-    return !this.inside(x, z);
+    return true;
   }
 
   inside(x: number, z: number): boolean {
-    return this.rings.some((ring) => pointInRing(x, z, ring));
+    return this.rings.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1 && pointInRing(x, z, r.ring));
   }
 
   /** Nearest free spot, so a bad spawn or a push never leaves anyone inside a wall. */
