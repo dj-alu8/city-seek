@@ -1,0 +1,54 @@
+# virtual-map
+
+把真實地理資料重建成可以自由探索的 2.5D 風格化世界。第一張地圖是台北捷運**忠孝新生站四號出口**周邊約 150 公尺。
+
+## 開始
+
+需要 Node 24 與 Python 3.12（只有重新生成地圖時才用到 Python，不需安裝套件）。
+
+```
+npm install
+npm run dev
+```
+
+| 操作 | 電腦 | 手機 |
+|---|---|---|
+| 移動 | WASD 或方向鍵 | 在畫面左下方拖曳搖桿 |
+| 旋轉視角 90° | Q、E | 旋轉鈕 |
+| 縮放 | 滾輪 | 雙指 |
+| 互動、對話 | F、空白鍵、Enter | 點提示或對話框 |
+
+時間與畫質在右上角的設定裡。網址參數：`?map=<id>` 選地圖、`?quality=low|medium|high` 選畫質、`?debug=1` 在 console 提供 `game`。
+
+## 指令
+
+| 指令 | 用途 |
+|---|---|
+| `npm run build` | 型別檢查並輸出 `dist/`，可放在任何子路徑 |
+| `npm test` | 引擎單元測試 |
+| `npm run test:tools` | Python 工具測試 |
+| `npm run test:e2e` | 用本機 Chrome 實際遊玩 production build（先執行 build），截圖存到 `test-results/` |
+| `npm run perf` | 量測各畫質的每格時間與 draw calls（先執行 build，量測時不要跑其他工作） |
+| `npm run map:taipei` | 重新生成台北地圖；加上 `-- --refresh` 會重新下載 OSM |
+| `npm run map:test` | 重新生成測試街區 |
+| `npm run assets:characters` | 重新產生角色 sprite |
+
+架構見 [ARCHITECTURE.md](ARCHITECTURE.md)，後續規劃見 [ROADMAP.md](ROADMAP.md)。
+
+## 哪些是真的
+
+- **來自 OpenStreetMap**：道路、建築輪廓、已登錄的樓層數、出入口、斑馬線、號誌、已登錄的樹與店家位置。
+- **人工設定**：地標外觀，依據寫在 `maps/taipei-demo/overrides.json` 的 `note`。
+- **程序化推測**：其餘建築的立面、顏色、招牌，以及大部分街道物件。這些不代表現場實況。
+- **虛構**：店名、招牌文字、NPC 與對話。路名、車站、學校與大樓使用真名。
+- **測試資料**：`maps/test-block` 整張都是虛構的，畫面上會標示。
+
+每個外觀欄位都記錄來源（`osm`、`photo`、`manual`、`procedural`）。目前沒有使用任何照片。
+
+## 部署
+
+`.github/workflows/deploy.yml` 會在 push 到 `main` 時執行測試、建置並發布到 GitHub Pages。使用前需在 GitHub 儲存庫的 Settings → Pages 把來源設為 GitHub Actions。瀏覽器測試需要 GPU，因此只在本機執行。
+
+## 授權
+
+地圖資料 © OpenStreetMap contributors，以 [ODbL](https://www.openstreetmap.org/copyright) 授權。`maps/taipei-demo` 內的生成檔是衍生資料庫，同樣適用 ODbL。

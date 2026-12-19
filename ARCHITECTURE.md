@@ -1,0 +1,91 @@
+# 架構
+
+virtual-map 把真實地理資料重建成可探索的 2.5D 風格化世界。整個專案分成兩半，**只透過 map package 溝通**：
+
+```
+OSM ──▶ tools/map-generator ──▶ maps/<id>/ ──▶ src/（引擎，瀏覽器執行）
+照片 ─▶ tools/image-analysis ─▶ photo-analysis.json ─┘（生成器讀取）
+人工 ─▶ overrides.json / events.json ────────────────┘（只讀，絕不覆寫）
+```
+
+- 生成器是離線的 Python 工具，只用標準函式庫。它不知道畫面怎麼畫。
+- 引擎是 TypeScript + Three.js。它不知道任何城市、經緯度、建築或劇情；`tests/engine-is-generic.test.ts` 會掃描 `src/` 保證這點。
+- 執行時不呼叫 AI 或地圖 API，所有檔案都是靜態的。
+
+## 座標與單位
+
+公尺。`x` 向東、`z` 向南、`y` 向上，原點是地圖中心（切平面投影）。多邊形不重複首點，面積為正；邊 a→b 的外側法線是 `(dz, -dx)`。角度 `rot` 是繞 +y 旋轉，模型正面為 +z。
+
+## Map package
+
+| 檔案 | 產生者 | 內容 |
+|---|---|---|
+| `source.json` | 人工 | 生成參數：中心、半徑、seed、出生點 |
+| `metadata.json` | 生成器 | schema 版本、`dataKind: real \| test`、授權、OSM 時間、統計 |
+| `roads.geojson` | 生成器 | `kind`: road / path / wall / marking / area |
+| `buildings.geojson` | 生成器 | 輪廓、樓層、高度、沿街面、騎樓內縮後的一樓輪廓 |
+| `appearance.json` | 生成器 | 每棟建築合併後的外觀 |
+| `objects.json` | 生成器 | 街道物件、碰撞半徑、車流路線 |
+| `overrides.json` | 人工 | 地標外觀、物件增刪、補充地面區域 |
+| `events.json` | 人工 | NPC、可互動點、地圖轉場 |
+| `photo-analysis.json` | 影像分析（選用） | 照片得到的外觀 |
+
+GeoJSON 的座標是本地公尺，不是經緯度（`crs` 有註明），這樣引擎不需要投影。
+
+### 資料來源標記
+
+外觀、樓層與高度都存成 `{ value, source, note? }`，`source` 是 `osm | photo | manual | procedural`，優先序為 **manual > photo > osm > procedural**。重新生成會重算所有生成檔；`overrides.json` 與 `events.json` 只在不存在時建立空白檔，之後不再寫入。
+
+### 決定性
+
+亂數都由 `sha256(map seed | 物件 ID | 用途)` 產生，不依賴處理順序。同樣的輸入會得到逐位元相同的 package；引擎端的細節變化也只由建築 ID 推導。
+
+## 生成流程（`tools/map-generator/`）
+
+1. `fetch_osm.py`：多個 Overpass 端點 → OSM 官方 API，指數退避並快取。全部失敗就以代碼 2 結束，不會用假資料代替。
+2. `buildings.py`：排除地下結構、以 `building:part` 取代外框、推算高度、判斷沿街面、產生騎樓。
+3. `roads.py`：路寬、斑馬線、停止線、車道線、機車停等區、車流路線。標線在路口內會中斷。
+4. `appearance.py`：建築類型、色彩、開窗、店面與合併順序。
+5. `objects.py`：先放 OSM 已知物件，再程序化補齊；不可擋住建築、車道、步道與斑馬線。
+6. `package.py`：組裝並驗證。以 flood fill 確認出生點能走到主要區域，且每個 NPC 與互動點都走得到。
+
+## 影像分析（`tools/image-analysis/`）
+
+照片 manifest（位置、方位角或 building ID）→ provider → 符合 `schema.json` 的結構化 JSON → matcher 對應建築 → `photo-analysis.json`。Phase 1 只有讀取人工 JSON 的 provider；之後的 AI provider 實作同一介面即可。
+
+## 引擎（`src/`）
+
+| 目錄 | 責任 |
+|---|---|
+| `core/` | 遊戲迴圈、輸入、畫質設定、決定性亂數 |
+| `world/` | package 型別與載入、地面、建築、街道物件、chunk |
+| `renderer/` | WebGL 設定、材質、atlas、後製 |
+| `camera/` | 正交攝影機、跟隨、縮放、90° 旋轉、遮擋偵測 |
+| `character/` | 玩家控制、8 方向 sprite |
+| `collision/` | 網格索引、圓對多邊形、沿牆滑動 |
+| `interaction/` | 互動點、對話、轉場 |
+| `environment/` | 日夜、光線、霧 |
+| `entities/` | NPC 與車流 |
+| `ui/` | HUD、小地圖、搖桿、設定 |
+
+### 渲染重點
+
+- **建築**：每 60 m chunk 合併成一個本體 mesh 與一個細節 mesh（遠處或低畫質時不畫細節），全部共用一個材質與一張執行時繪製的 atlas。
+- **遮擋**：每棟建築的透明度存在一張小 DataTexture，中、高畫質用 alpha-to-coverage，低畫質沒有多重取樣而改用 dither。因此不必拆開 mesh，也沒有透明排序問題。
+- **街道物件**：每種物件一個 InstancedMesh。
+- **地面**：平面圖層依 `renderOrder` 疊放，不靠高度差避免閃爍。
+- **陰影**：只在光源移動或畫面範圍改變時更新；角色使用 blob 陰影。
+- **畫布不透明**：任何圖層都不可降低畫布的 alpha，否則網頁底色會透進畫面。自訂混合模式必須保留目的端 alpha，e2e 會檢查。
+- **畫質**：低、中、高三段。桌機預設高，手機依 CPU 核心數預設中或低。
+
+### 角色圖
+
+`assets/characters/sheet.json` 描述每張 sprite sheet 的格子、方向與動作。換圖時只要遵守同一格式，不必改程式。
+
+### 除錯
+
+網址加上 `?debug=1` 會把遊戲物件放在 `window.game`，供 e2e（`tests/e2e.mjs`）與效能量測（`tests/perf.mjs`）讀取狀態。
+
+### 新增地圖
+
+寫一份 `maps/<id>/source.json`，執行 `python tools/map-generator/cli.py --config maps/<id>/source.json`，再用 `?map=<id>` 開啟。不需要改引擎。
