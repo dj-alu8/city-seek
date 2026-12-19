@@ -11,6 +11,9 @@
     "arcade": { "value": true, "confidence": 0.9 },
     "vegetation": { "value": ["陽台盆栽"], "confidence": 0.5 },
     "streetFurniture": { "value": ["機車停放"], "confidence": 0.8 },
-    "landmarkFeatures": { "value": [], "confidence": 0.5 }
+    "landmarkFeatures": { "value": [], "confidence": 0.5 },
+    "rooftop": { "value": ["addition", "watertank"], "confidence": 0.7 },
+    "facade": { "value": { "wall": "#d8c2a6", "window": "framed", "spacing": 3.1, "pier": { "width": 0.4, "depth": 0.3, "every": 2 }, "bands": [{ "from": 5, "to": 5, "window": "pair" }], "sides": { "2": { "window": "slit" } } }, "confidence": 0.8 },
+    "parts": { "value": [{ "kind": "blade", "edge": 0, "at": 0.2, "y": 5, "h": 4, "color": "#8c2f2b", "text": "範例招牌" }], "confidence": 0.7 }
   }
 }

@@ -3,6 +3,7 @@ import { pick, seeded, type Rng } from '../core/rng';
 import type { MeshBuilder, P3, Paint } from '../renderer/MeshBuilder';
 import type { Tiles } from '../renderer/tiles';
 import { arcadeColumns, edgeHasArcade } from './arcade';
+import { canopyPosts, canopySize, colonnadeOf, onFloor, POST_RADIUS, SCREEN_RADIUS, sideOf, type Part, type Side } from './facade';
 import type { Building, Storefront } from './MapPackage';
 
 export interface BuildTarget {
@@ -53,6 +54,8 @@ class Maker {
   private groundHeight: number;
   private floorHeight: number;
   private plain: Paint['region'];
+  /** Described by the map in detail, so the generic look of its style does not apply. */
+  private styled: boolean;
 
   constructor(private b: Building, private out: BuildTarget, private tiles: Tiles) {
     this.rng = seeded(b.id);
@@ -62,6 +65,7 @@ class Maker {
     const upper = single ? (b.minHeight > 0 ? b.floors : 0) : b.floors - 1;
     this.floorHeight = upper ? (span - this.groundHeight) / upper : span;
     this.plain = tiles.window('plain', 0);
+    this.styled = Object.keys(b.look.facade).length > 0;
   }
 
   run(): void {
@@ -69,9 +73,14 @@ class Maker {
     const ring = edges(b.ring);
     if (this.groundHeight) this.groundFloor();
     const start = b.minHeight + this.groundHeight;
-    if (b.height - start > 0.5) for (const e of ring) this.upperWall(e, start);
+    if (b.height - start > 0.5) for (const e of ring) this.styled ? this.styledWall(e, start) : this.upperWall(e, start);
     if (b.look.features.includes('strings')) for (const e of ring) if (b.facades[e.i] !== 'blind') this.strings(e, start);
     this.roof(ring);
+    if (b.look.facade.colonnade) this.colonnade();
+    for (const p of b.look.parts) {
+      const e = ring[p.edge];
+      if (e) this.part(e, p);
+    }
   }
 
   // ---- ground floor ----
@@ -84,6 +93,8 @@ class Maker {
     const outer = edges(b.ring);
     for (const e of edges(b.ground ?? b.ring)) {
       if (e.len < 0.1) continue;
+      const side = this.styled ? sideOf(b, e.i) : null;
+      wallPaint.color = side ? onFloor(side, 1).wall ?? wallColor : wallColor;
       const shops = b.look.storefronts.filter((s) => s.edge === e.i);
       const arcade = edgeHasArcade(b, e.i);
       if (shops.length) {
@@ -99,7 +110,9 @@ class Maker {
           end = s1;
         }
         if (end < e.len - 0.05) out.base.wall(on(e, end), e.b, 0, gh, wallPaint);
-        out.base.wall(e.a, e.b, top, gh, { region: this.plain, color: wallColor });
+        out.base.wall(e.a, e.b, top, gh, { region: this.plain, color: wallPaint.color });
+      } else if (side && e.len >= 1.5) {
+        this.row(e, side, 1, 0, gh, !b.look.parts.some((p) => p.edge === e.i && p.kind === 'canopy'));
       } else if (b.facades[e.i] === 'blind' || e.len < 2) {
         out.base.wall(e.a, e.b, 0, gh, wallPaint);
       } else {
@@ -142,6 +155,8 @@ class Maker {
     const gh = this.groundHeight;
     const width = (s.t1 - s.t0) * e.len;
     const mid = ((s.t0 + s.t1) / 2) * e.len;
+    // A canopy over this stretch takes the place of shop signs and awnings.
+    if (b.look.parts.some((p) => p.kind === 'canopy' && p.edge === e.i && Math.abs((1 - p.at) * e.len - mid) < (canopySize(p).w + width) / 2 - 0.5)) return;
     // One look per shop name and colour, so branches match and share their tile.
     const style = Math.floor(seeded(`${s.name}/${s.color}`)() * 4);
     if (s.type === 'lobby') {
@@ -260,6 +275,210 @@ class Maker {
     }
   }
 
+  // ---- walls described by the map ----
+
+  /** One floor of one side. */
+  private row(e: Edge, side: Side, floor: number, y0: number, y1: number, door = false): void {
+    const { b, out, tiles } = this;
+    const s = onFloor(side, floor);
+    const bays = Math.max(1, Math.round(e.len / (s.spacing ?? b.look.windowSpacing)));
+    const w = e.len / bays;
+    const color = s.wall ?? b.look.wallColor;
+    const style = { glass: s.glass, frame: s.frame, spandrel: s.spandrel };
+    for (let k = 0; k < bays; k++) {
+      const type = side.columns?.[bays - k] ?? s.window ?? b.look.windowType;
+      out.base.wall(on(e, k * w), on(e, (k + 1) * w), y0, y1, {
+        region: door && k === bays >> 1 && e.len > 4 ? tiles.door : type === 'none' ? this.plain : tiles.window(type, (k * 7 + floor) % 3, style),
+        color, glow: this.lit(0.34), ao: y0 ? undefined : [0.68, 1],
+      });
+      if (floor > 1 && this.rng() < b.look.acUnits * 0.55) {
+        const [x, z] = on(e, (k + 0.78) * w, 0.2);
+        out.detail.box(x, y0 + 0.08, z, 0.85, 0.6, 0.38, { color: '#dedcd4' }, { rot: e.rot, front: { region: tiles.ac } });
+      }
+    }
+  }
+
+  private styledWall(e: Edge, start: number): void {
+    const { b, out, tiles, rng } = this;
+    const { look } = b;
+    if (e.len < 0.1) return;
+    const side = sideOf(b, e.i);
+    if (!side || e.len < 1.5) {
+      out.base.wall(e.a, e.b, start, b.height, { region: this.plain, color: shade(side?.wall ?? look.facade.wall ?? look.wallColor, side ? 1 : 0.94), ao: [this.groundHeight ? 0.95 : 0.75, 1] });
+      return;
+    }
+    const floors = Math.max(1, Math.round((b.height - start) / this.floorHeight));
+    const first = this.groundHeight ? 2 : 1;
+    const wall = side.wall ?? look.wallColor;
+    const bays = Math.max(1, Math.round(e.len / (side.spacing ?? look.windowSpacing)));
+    const w = e.len / bays;
+    const { pier, beam, braces } = side;
+    for (let f = 0; f < floors; f++) {
+      const y = start + f * this.floorHeight;
+      this.row(e, side, first + f, y, y + this.floorHeight);
+      if (beam) {
+        const [x, z] = on(e, e.len / 2, beam.depth / 2);
+        (beam.depth > 0.3 ? out.base : out.detail).box(x, y - beam.height / 2, z, e.len, beam.height, beam.depth, { color: beam.color ?? shade(wall, 1.06) }, { rot: e.rot, bottom: true });
+      }
+      for (let k = 0; side.planters && k < bays; k++) {
+        if (rng() >= side.planters) continue;
+        const s = (k + 0.5) * w;
+        const ledge = beam?.depth ?? 0.4;
+        const top = y + (beam ? beam.height / 2 : 0);
+        const [x, z] = on(e, s, ledge - 0.2);
+        out.detail.box(x, top, z, w * 0.8, 0.3, 0.36, { color: '#8a6a52' }, { rot: e.rot, top: { color: '#6f8f52' } });
+        this.plants(e, s, top + 0.25, w * 0.7, ledge - 0.2);
+      }
+    }
+    if (pier) {
+      const paint: Paint = { color: pier.color ?? shade(wall, 1.05) };
+      const solid = !edgeHasArcade(b, e.i) && !look.storefronts.some((s) => s.edge === e.i) && !b.minHeight;
+      for (let k = 0; k <= bays; k += pier.every) {
+        const s = Math.min(e.len - pier.width / 2, Math.max(pier.width / 2, k * w));
+        const [x, z] = on(e, s, pier.depth / 2);
+        (pier.depth > 0.3 ? out.base : out.detail).box(x, start, z, pier.width, b.height - start + (pier.rise ?? 0), pier.depth, paint, { rot: e.rot, bottom: true });
+        if (!solid) continue;
+        // Kept shallow at street level, where people walk along the wall.
+        const deep = Math.min(0.3, pier.depth);
+        const [gx, gz] = on(e, s, deep / 2);
+        out.base.box(gx, 0, gz, pier.width, start, deep, { ...paint, ao: [0.7, 1] }, { rot: e.rot });
+      }
+    }
+    if (braces)
+      for (const bay of braces.bays) {
+        if (bay > bays) continue;
+        const [s0, s1] = [(bays - bay) * w + 0.3, (bays - bay + 1) * w - 0.3];
+        for (let f = braces.from; f <= braces.to && f < first + floors; f++) {
+          const y = start + (f - first) * this.floorHeight;
+          const [p, q] = f % 2 ? [s0, s1] : [s1, s0];
+          const [from, to] = [on(e, p, 0.3), on(e, q, 0.3)];
+          out.base.bar([from[0], y, from[1]], [to[0], y + this.floorHeight, to[1]], 0.14, { color: braces.color }, 5);
+        }
+      }
+    for (let k = 0; side.ivy && k < bays; k++) {
+      if (rng() >= side.ivy) continue;
+      const top = this.floorHeight * (1 + Math.floor(rng() * (floors + 1)));
+      const color = shade(side.ivyColor ?? '#6f9a4c', 0.88 + rng() * 0.24);
+      const steps = Math.max(1, Math.round(top / 3.6));
+      for (let i = 0; i < steps; i++) {
+        const from = i ? (top * i) / steps - 0.8 : 0;
+        out.base.wall(on(e, k * w - 0.2, 0.1 + i * 0.01), on(e, (k + 1) * w + 0.2, 0.1 + i * 0.01), Math.max(0, from), (top * (i + 1)) / steps, { region: tiles.ivy, color });
+      }
+    }
+  }
+
+  private colonnade(): void {
+    const { b, out, tiles } = this;
+    const spec = b.look.facade.colonnade!;
+    const { posts, screens } = colonnadeOf(b);
+    const rot = edges(b.ring).reduce((p, q) => (q.len > p.len ? q : p)).rot;
+    out.base.polygon(b.ring, 0.03, { color: '#cfc9bd' });
+    out.base.polygon(b.ring, b.minHeight, { color: shade(spec.color, 0.9) }, true);
+    for (const [x, z] of posts) {
+      out.base.box(x, 0, z, spec.size, b.minHeight, spec.size, { color: spec.color, ao: [0.75, 1] }, { rot });
+      out.detail.box(x, 0, z, spec.size + 0.08, 0.35, spec.size + 0.08, { color: '#4a4744' }, { rot });
+    }
+    for (const s of screens) {
+      const [e] = edges([s.a, s.b, s.a]);
+      const bays = Math.max(1, Math.round(e!.len / b.look.windowSpacing));
+      for (let k = 0; k < bays; k++) {
+        const [p, q] = [(e!.len * k) / bays, (e!.len * (k + 1)) / bays];
+        const paint: Paint = { region: tiles.window(s.window, k % 3, { glass: b.look.facade.glass, frame: b.look.facade.frame, spandrel: b.look.facade.spandrel }), color: spec.color, glow: this.lit(0.5), ao: [0.75, 1] };
+        out.base.wall(on(e!, p, SCREEN_RADIUS), on(e!, q, SCREEN_RADIUS), 0, b.minHeight, paint);
+        out.base.wall(on(e!, q, -SCREEN_RADIUS), on(e!, p, -SCREEN_RADIUS), 0, b.minHeight, paint);
+      }
+      for (const t of [0, e!.len]) {
+        const [x, z] = on(e!, t);
+        out.base.box(x, 0, z, 0.36, b.minHeight, 0.36, { color: spec.color, ao: [0.75, 1] }, { rot: e!.rot });
+      }
+    }
+  }
+
+  // ---- single features ----
+
+  private part(e: Edge, p: Part): void {
+    const { out, tiles, b } = this;
+    const s = (1 - p.at) * e.len;
+    const color = p.color ?? b.look.wallColor;
+    const tile = (type: string, variant = 0) => tiles.window(type, variant, { glass: p.glass, frame: p.frame, spandrel: color });
+    /** Lettering that fits a w × h field centred on `along`. */
+    const letters = (along: number, off: number, y: number, w: number, h: number, vertical = false) => {
+      if (!p.text) return;
+      const n = [...p.text].length;
+      const size = Math.min((vertical ? h : w) / n, vertical ? w : h);
+      const [tw, th] = vertical ? [size, size * n] : [size * n, size];
+      out.base.wall(on(e, along - tw / 2, off), on(e, along + tw / 2, off), y + (h - th) / 2, y + (h + th) / 2, { region: tiles.letters(p.text, p.ink ?? '#fffaf0', vertical), glow: 1 });
+    };
+    if (p.kind === 'panel') {
+      const { y = 0, w = 2, h = 2, d = 0.16 } = p;
+      const [x, z] = on(e, s, d / 2);
+      const front: Paint = p.tile ? { region: tile(p.tile), color, glow: 0.8 } : { color };
+      if (p.color || p.tile) out.base.box(x, y, z, w, h, d, { color }, { rot: e.rot, front, bottom: true });
+      letters(s, d + 0.04, y, w * 0.9, h * 0.92, p.vertical);
+    } else if (p.kind === 'blade') {
+      const { y = this.groundHeight + 0.4, w = 1, h = 4, d = 0.3 } = p;
+      const [x, z] = on(e, s, 0.25 + w / 2);
+      const region = p.text ? tiles.letters(p.text, p.ink ?? '#fffaf0', true) : undefined;
+      out.base.box(x, y, z, d, h, w, { color }, { rot: e.rot, bottom: true });
+      const n = [...(p.text ?? '')].length || 1;
+      const size = Math.min(w * 0.86, (h * 0.94) / n);
+      const face: Paint = { region, glow: 1 };
+      // Lettering on both faces, so it reads from either way along the street.
+      if (region) {
+        const [mid, half] = [y + h / 2, (size * n) / 2];
+        const at = (off: number, yy: number, t: number): P3 => { const [px, pz] = on(e, s + t, off); return [px, yy, pz]; };
+        const [o0, o1, t] = [0.25 + w / 2 - size / 2, 0.25 + w / 2 + size / 2, d / 2 + 0.03];
+        out.base.quad(at(o1, mid - half, -t), at(o0, mid - half, -t), at(o0, mid + half, -t), at(o1, mid + half, -t), face);
+        out.base.quad(at(o0, mid - half, t), at(o1, mid - half, t), at(o1, mid + half, t), at(o0, mid + half, t), face);
+      }
+    } else if (p.kind === 'tower') {
+      const { w = 4, d = 0.3, rise = 2 } = p;
+      const deep = d + 3.2;
+      const top = b.height + rise;
+      const [x, z] = on(e, s, d - deep / 2);
+      out.base.box(x, 0, z, w, top, deep, { region: this.plain, color, ao: [0.75, 1] }, { rot: e.rot, top: { color: shade(color, 1.06) } });
+      const lines = [0];
+      for (let y = this.groundHeight; y < top - 1.2; y += this.floorHeight) lines.push(y);
+      lines.push(top);
+      const bays = Math.max(1, Math.round(w / 3));
+      for (let i = 1; i < lines.length; i++)
+        for (let k = 0; k < bays; k++)
+          out.base.wall(on(e, s - w / 2 + (w * k) / bays, d + 0.02), on(e, s - w / 2 + (w * (k + 1)) / bays, d + 0.02), lines[i - 1]!, lines[i]!, { region: tile(p.tile ?? 'blocks', i % 3), color, glow: this.lit(0.6) });
+      letters(s, d + 0.06, top - 1.5, w * 0.9, 1.2);
+    } else this.canopy(e, p, s, color, letters);
+  }
+
+  private canopy(e: Edge, p: Part, s: number, color: string, letters: (along: number, off: number, y: number, w: number, h: number) => void): void {
+    const { out, tiles, b } = this;
+    const { w, h, d, y } = canopySize(p);
+    const rise = p.rise ?? 0;
+    const steps = p.fold ? p.fold * 2 : rise ? 10 : 1;
+    const lift = (i: number) => (p.fold ? (i % 2) * rise : rise * Math.sin((Math.PI * i) / steps));
+    const at = (along: number, off: number, yy: number): P3 => { const [x, z] = on(e, along, off); return [x, yy, z]; };
+    const paint: Paint = { color };
+    const top: Paint = { color: p.planted ? '#7ba05b' : shade(color, 1.07) };
+    const under: Paint = { color: shade(color, 0.72) };
+    for (let i = 0; i < steps; i++) {
+      const [s0, s1] = [s - w / 2 + (w * i) / steps, s - w / 2 + (w * (i + 1)) / steps];
+      const [y0, y1] = [y + lift(i), y + lift(i + 1)];
+      out.base.quad(at(s1, d, y1), at(s0, d, y0), at(s0, d, y0 + h), at(s1, d, y1 + h), paint);
+      out.base.quad(at(s1, d, y1 + h), at(s0, d, y0 + h), at(s0, 0, y0 + h), at(s1, 0, y1 + h), top);
+      out.base.quad(at(s1, 0, y1), at(s0, 0, y0), at(s0, d, y0), at(s1, d, y1), under);
+    }
+    const [l, r] = [s - w / 2, s + w / 2];
+    out.base.quad(at(l, d, y), at(l, 0, y), at(l, 0, y + h), at(l, d, y + h), paint);
+    out.base.quad(at(r, 0, y), at(r, d, y), at(r, d, y + h), at(r, 0, y + h), paint);
+    for (const [x, z] of canopyPosts(b, p)) {
+      out.base.box(x, 0, z, POST_RADIUS * 2, y + rise * (p.fold ? 0 : 0.3), POST_RADIUS * 2, { color: shade(color, 0.94), ao: [0.7, 1] }, { rot: e.rot });
+      out.detail.box(x, 0, z, POST_RADIUS * 2.5, 0.3, POST_RADIUS * 2.5, { color: shade(color, 0.7) }, { rot: e.rot });
+    }
+    letters(s, d + 0.05, y + (p.fold ? 0 : rise * 0.85) + h * 0.08, w * (rise && !p.fold ? 0.55 : 0.8), h * 0.84);
+    for (let k = 0; p.planted && k < w; k++) this.plants(e, s - w / 2 + k + 0.5, y + h, 0.8, d * 0.6);
+    if (edgeHasArcade(b, e.i)) return;
+    const doors = Math.min(w * 0.7, 5);
+    out.base.wall(on(e, s - doors / 2, 0.05), on(e, s + doors / 2, 0.05), 0, Math.min(y - 0.1, 3), { region: tiles.window('entrance', 0, { glass: p.glass, frame: p.frame ?? '#565c5e' }), glow: 1 });
+  }
+
   private cage(e: Edge, s: number, y: number, w: number, h: number, color: string): void {
     const { detail } = this.out;
     const paint: Paint = { region: this.tiles.cage, color };
@@ -320,15 +539,29 @@ class Maker {
       vault(out.base, b.ring, h, look.roofShape === 'round' ? 2.4 : 1.8, look.roofShape === 'round' ? 8 : 2, { region: tiles.corrugated, color: look.roofColor }, { color: look.wallColor });
       return;
     }
-    const rail = b.floors > 1 ? 0.95 : 0.35;
+    const { crown } = look.facade;
+    const rail = crown?.height ?? (b.floors > 1 ? 0.95 : 0.35);
+    const edge = crown?.color ?? look.wallColor;
     const inner = insetRing(b.ring, 0.2);
-    const cap: Paint = { color: shade(look.wallColor, 1.08) };
+    const cap: Paint = { color: shade(edge, 1.08) };
     for (const e of ring) {
       const p = inner[e.i]!;
       const q = inner[(e.i + 1) % inner.length]!;
-      out.base.wall(e.a, e.b, h, h + rail, { region: this.plain, color: shade(look.wallColor, 1.03) });
-      out.base.wall(q, p, h, h + rail, { color: shade(look.wallColor, 0.95), ao: [0.65, 1] });
+      out.base.wall(e.a, e.b, h, h + rail, { region: this.plain, color: shade(edge, 1.03) });
+      out.base.wall(q, p, h, h + rail, { color: shade(edge, 0.95), ao: [0.65, 1] });
       out.base.quad([e.b[0], h + rail, e.b[1]], [e.a[0], h + rail, e.a[1]], [p[0], h + rail, p[1]], [q[0], h + rail, q[1]], cap);
+    }
+    if (crown?.overhang) {
+      // Eave: a thick slab that reaches out beyond the walls.
+      const eave = insetRing(b.ring, -crown.overhang);
+      const low = h + rail - Math.min(0.5, rail);
+      eave.forEach((p, i) => {
+        const j = (i + 1) % eave.length;
+        const [q, a, c] = [eave[j]!, b.ring[i]!, b.ring[j]!];
+        out.base.wall(p, q, low, h + rail, { color: edge });
+        out.base.quad([q[0], h + rail, q[1]], [p[0], h + rail, p[1]], [a[0], h + rail, a[1]], [c[0], h + rail, c[1]], cap);
+        out.base.quad([c[0], low, c[1]], [a[0], low, a[1]], [p[0], low, p[1]], [q[0], low, q[1]], { color: shade(edge, 0.7) });
+      });
     }
     // A darker rim grounds the parapet; skipped where the roof is too narrow to inset.
     const rim = insetRing(b.ring, 1.3);

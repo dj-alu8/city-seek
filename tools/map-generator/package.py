@@ -167,6 +167,8 @@ def prepare_buildings(osm, overrides, seed, reach):
             b["height"] = bld.source(round(bld.GROUND_HEIGHT + (b["floors"]["value"] - 1) * bld.FLOOR_HEIGHT, 2), "manual", "derived from floors")
         b["ground"] = b["ring"]
         b["metro"] = b["tags"].get("building") in ("transportation", "train_station") and any(point_ring(p, b["ring"]) < 6 for p in entrances)
+        if "height" in manual:
+            b["height"] = bld.source(manual["height"]["value"], "manual", manual["height"].get("note"))
         b["wantArcade"] = manual.get("arcade", {}).get("value")
     return volumes
 

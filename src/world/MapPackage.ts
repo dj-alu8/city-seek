@@ -1,4 +1,5 @@
 import type { Vec } from '../core/math';
+import type { FacadeSpec, Part } from './facade';
 
 export const SCHEMA_VERSION = 1;
 
@@ -46,6 +47,9 @@ export interface Appearance {
   features: string[];
   rooftop: string[];
   storefronts: Storefront[];
+  /** Closer description of the walls, e.g. from photos. Empty = the style decides. */
+  facade: FacadeSpec;
+  parts: Part[];
 }
 
 export type Facade = 'major' | 'minor' | 'open' | 'blind';
@@ -164,7 +168,7 @@ export function parsePackage(files: {
       id: p.id, parent: p.parent ?? null, name: p.name ?? null, ring, ground: p.ground ?? null,
       floors: p.floors.value, height: p.height.value, minHeight: p.minHeight ?? 0, facades: p.facades,
       metro: !!p.metro, entrance: p.entrance ?? null,
-      look: Object.fromEntries(Object.entries(look).map(([key, field]) => [key, field.value])) as unknown as Appearance,
+      look: { facade: {}, parts: [], ...Object.fromEntries(Object.entries(look).map(([key, field]) => [key, field.value])) } as unknown as Appearance,
     };
   });
 

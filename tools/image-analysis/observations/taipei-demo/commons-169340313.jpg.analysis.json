@@ -1,0 +1,88 @@
+[
+  {
+    "photoId": "commons-169340313",
+    "buildingId": "way/199373555",
+    "observations": {
+      "buildingColor": {
+        "value": "#5b4638",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 5,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "土木工程館"
+        ],
+        "confidence": 0.8
+      },
+      "vegetation": {
+        "value": [
+          "枯藤"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "framed",
+          "spacing": 3.2
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#5b4638",
+          "window": "framed",
+          "frame": "#e6e4dc",
+          "glass": "#53636a",
+          "spacing": 3.2,
+          "ivy": 0.35,
+          "ivyColor": "#7a6248",
+          "crown": {
+            "height": 0.9,
+            "overhang": 0.8,
+            "color": "#a8a49b"
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "tower",
+            "edge": 0,
+            "at": 0.07,
+            "w": 5,
+            "rise": 1.5,
+            "color": "#7fa39b",
+            "glass": "#a8cfc6",
+            "frame": "#4f7a72"
+          },
+          {
+            "kind": "canopy",
+            "edge": 0,
+            "at": 0.5,
+            "w": 8,
+            "d": 2.6,
+            "h": 0.9,
+            "y": 3.2,
+            "color": "#e9e7df",
+            "text": "土木工程館",
+            "ink": "#c79a3a",
+            "posts": 4
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

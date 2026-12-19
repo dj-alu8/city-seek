@@ -1,0 +1,108 @@
+[
+  {
+    "photoId": "commons-169340833",
+    "buildingId": "way/229029471",
+    "observations": {
+      "buildingColor": {
+        "value": "#d8c48f",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "第四教學大樓"
+        ],
+        "confidence": 0.8
+      },
+      "vegetation": {
+        "value": [
+          "爬牆虎"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "framed",
+          "spacing": 3.4
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#d8c48f",
+          "window": "framed",
+          "frame": "#efe8d4",
+          "glass": "#56646a",
+          "spacing": 3.4,
+          "crown": {
+            "height": 0.8
+          },
+          "sides": {
+            "6": {
+              "window": "lattice",
+              "frame": "#e4e0d6",
+              "pier": {
+                "width": 0.9,
+                "depth": 0.25,
+                "every": 2
+              },
+              "ivy": 0.5,
+              "ivyColor": "#4f7a35",
+              "braces": {
+                "color": "#d9c88f",
+                "bays": [
+                  2,
+                  6,
+                  10,
+                  14
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 4,
+            "at": 0.5,
+            "w": 8,
+            "d": 2.6,
+            "h": 0.9,
+            "y": 3.2,
+            "color": "#eadfb9",
+            "text": "第四教學大樓",
+            "ink": "#5a4630"
+          },
+          {
+            "kind": "panel",
+            "edge": 4,
+            "at": 0.5,
+            "y": 4.5,
+            "w": 8,
+            "h": 4,
+            "d": 0.25,
+            "tile": "louvre",
+            "color": "#7d4a35"
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

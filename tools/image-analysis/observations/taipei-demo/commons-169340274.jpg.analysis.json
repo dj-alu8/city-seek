@@ -1,0 +1,78 @@
+[
+  {
+    "photoId": "commons-169340274",
+    "buildingId": "way/229029470",
+    "observations": {
+      "buildingColor": {
+        "value": "#c9b78f",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "pair"
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#c9b78f",
+          "window": "pair",
+          "frame": "#3a3632",
+          "glass": "#465055",
+          "pier": {
+            "width": 0.4,
+            "depth": 0.3,
+            "every": 1
+          },
+          "crown": {
+            "height": 0.6
+          },
+          "sides": {
+            "6": {
+              "braces": {
+                "color": "#e0d6b8",
+                "bays": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 8,
+            "at": 0.5,
+            "w": 13,
+            "d": 3,
+            "h": 0.5,
+            "y": 3,
+            "color": "#8f897c",
+            "posts": 4
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

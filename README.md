@@ -52,12 +52,13 @@ npm run dev
 ## 哪些是真的
 
 - **來自 OpenStreetMap**：道路、建築輪廓、已登錄的樓層數、出入口、斑馬線、號誌、已登錄的樹與店家位置。
-- **人工設定**：地標外觀，依據寫在 `maps/taipei-demo/overrides.json` 的 `note`。
+- **參考照片**：15 棟建築的外牆、開窗、入口與招牌位置，依 Wikimedia Commons 的照片整理並重新繪製。沒拍到的面沿用看得到的面，部分照片年代較早，可能與現況不同。[照片與作者](tools/image-analysis/observations/taipei-demo/README.md)。
+- **人工設定**：其他地標的外觀，依據寫在 `maps/taipei-demo/overrides.json` 的 `note`。
 - **程序化推測**：其餘建築的立面、顏色、招牌，以及大部分街道物件。這些不代表現場實況。
 - **虛構**：店名、招牌文字、NPC、對話、寶藏與任務故事。路名、車站、學校與大樓使用真名。
 - **測試資料**：`maps/test-block` 整張都是虛構的，畫面上會標示。
 
-每個外觀欄位都記錄來源（`osm`、`photo`、`manual`、`procedural`）。遊戲目前沒有使用任何照片。
+每個外觀欄位都記錄來源（`osm`、`photo`、`manual`、`procedural`）。遊戲只採用照片裡觀察到的外觀，不使用照片畫面，也沒有照片貼圖。
 
 ## 街景照片素材庫
 

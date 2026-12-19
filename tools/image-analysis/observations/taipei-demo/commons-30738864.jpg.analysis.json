@@ -1,0 +1,58 @@
+[
+  {
+    "photoId": "commons-30738864",
+    "buildingId": "way/360364147",
+    "observations": {
+      "buildingColor": {
+        "value": "#dedcd2",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "office",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 7,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "arcade": {
+        "value": true,
+        "confidence": 0.8
+      },
+      "rooftop": {
+        "value": [
+          "addition",
+          "machinery"
+        ],
+        "confidence": 0.6
+      },
+      "windowLayout": {
+        "value": {
+          "type": "strip",
+          "spacing": 4.3
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#dedcd2",
+          "window": "strip",
+          "spandrel": "#4a403d",
+          "glass": "#5d6a6e",
+          "frame": "#c9c6bb",
+          "spacing": 4.3,
+          "pier": {
+            "width": 0.8,
+            "depth": 0.35,
+            "every": 1
+          }
+        },
+        "confidence": 0.8
+      }
+    }
+  }
+]

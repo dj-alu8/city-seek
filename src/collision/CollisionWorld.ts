@@ -1,5 +1,6 @@
 import { closestOnSegment, pointInRing, type Vec } from '../core/math';
 import { arcadeColumns, COLUMN_RADIUS } from '../world/arcade';
+import { canopyPosts, colonnadeOf, POST_RADIUS, SCREEN_RADIUS } from '../world/facade';
 import type { MapPackage } from '../world/MapPackage';
 
 interface Solid { ax: number; az: number; bx: number; bz: number; r: number; seen: number }
@@ -20,6 +21,10 @@ export class CollisionWorld {
   static fromPackage(map: MapPackage): CollisionWorld {
     const world = new CollisionWorld(map.meta.radius);
     for (const b of map.buildings) {
+      const { posts, screens } = colonnadeOf(b);
+      for (const [x, z] of posts) world.addSegment(x, z, x, z, b.look.facade.colonnade!.size / 2);
+      for (const s of screens) world.addSegment(s.a[0], s.a[1], s.b[0], s.b[1], SCREEN_RADIUS);
+      for (const p of b.look.parts) for (const [x, z] of canopyPosts(b, p)) world.addSegment(x, z, x, z, POST_RADIUS);
       if (b.minHeight >= HEADROOM) continue;
       world.addRing(b.ground ?? b.ring);
       for (const [x, z] of arcadeColumns(b)) world.addSegment(x, z, x, z, COLUMN_RADIUS);

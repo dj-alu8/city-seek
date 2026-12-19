@@ -1,0 +1,78 @@
+[
+  {
+    "photoId": "commons-169340459",
+    "buildingId": "way/229029586",
+    "observations": {
+      "buildingColor": {
+        "value": "#d9d5c8",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 5,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "材資館"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "rounded",
+          "spacing": 3.4
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#d9d5c8",
+          "window": "rounded",
+          "spandrel": "#8f3f2c",
+          "frame": "#f0eee8",
+          "glass": "#51606a",
+          "spacing": 3.4,
+          "pier": {
+            "width": 0.5,
+            "depth": 0.5,
+            "every": 1
+          },
+          "crown": {
+            "height": 1,
+            "overhang": 0.9,
+            "color": "#9b978d"
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 1,
+            "at": 0.5,
+            "w": 12,
+            "d": 4,
+            "h": 0.95,
+            "y": 3.2,
+            "color": "#c9c5ba",
+            "text": "材資館",
+            "ink": "#5a3a2c",
+            "posts": 4,
+            "fold": 4,
+            "rise": 0.7
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

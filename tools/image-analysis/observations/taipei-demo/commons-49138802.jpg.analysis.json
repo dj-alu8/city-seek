@@ -1,0 +1,88 @@
+[
+  {
+    "photoId": "commons-49138802",
+    "buildingId": "way/264299564",
+    "basedOn": [
+      "commons-49138823",
+      "commons-49138828"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#8d8c88",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "office",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 14,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "arcade": {
+        "value": true,
+        "confidence": 0.8
+      },
+      "rooftop": {
+        "value": [
+          "machinery"
+        ],
+        "confidence": 0.6
+      },
+      "windowLayout": {
+        "value": {
+          "type": "mullion",
+          "spacing": 3
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#8d8c88",
+          "window": "mullion",
+          "glass": "#4fa3a0",
+          "frame": "#e8eeee",
+          "spacing": 3,
+          "pier": {
+            "color": "#8d8c88",
+            "width": 1.1,
+            "depth": 0.35,
+            "every": 3
+          },
+          "crown": {
+            "height": 1.2,
+            "color": "#e9ebe8",
+            "overhang": 0.3
+          },
+          "bands": [
+            {
+              "from": 13,
+              "to": 14,
+              "window": "strip",
+              "wall": "#e9ebe8",
+              "spandrel": "#e9ebe8"
+            }
+          ],
+          "sides": {
+            "8": {
+              "window": "fins",
+              "wall": "#e9ebe8",
+              "spacing": 2,
+              "pier": {
+                "color": "#f2f3f0",
+                "width": 0.3,
+                "depth": 0.5,
+                "every": 1
+              }
+            }
+          }
+        },
+        "confidence": 0.8
+      }
+    }
+  }
+]

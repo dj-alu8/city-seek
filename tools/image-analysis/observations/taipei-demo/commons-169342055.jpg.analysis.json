@@ -1,0 +1,98 @@
+[
+  {
+    "photoId": "commons-169342055",
+    "buildingId": "way/283887803",
+    "observations": {
+      "buildingColor": {
+        "value": "#a9a5a0",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 8,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "第六教學大樓"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "strip",
+          "spacing": 4.1
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#a9a5a0",
+          "window": "strip",
+          "spandrel": "#a9a5a0",
+          "frame": "#eceae4",
+          "glass": "#5f7376",
+          "spacing": 4.1,
+          "beam": {
+            "height": 0.9,
+            "depth": 0.7,
+            "color": "#b5b1ab"
+          },
+          "pier": {
+            "width": 0.9,
+            "depth": 0.7,
+            "every": 2
+          },
+          "crown": {
+            "height": 1.1
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 2,
+            "at": 0.45,
+            "w": 34,
+            "d": 3,
+            "h": 0.4,
+            "y": 4.3,
+            "color": "#cfd6d6"
+          },
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.4,
+            "y": 7.2,
+            "w": 9,
+            "h": 1.3,
+            "d": 0.75,
+            "text": "第六教學大樓",
+            "ink": "#f6f4ec"
+          },
+          {
+            "kind": "tower",
+            "edge": 2,
+            "at": 0.93,
+            "w": 5,
+            "rise": 2,
+            "d": 0.8,
+            "color": "#8fb3b0",
+            "glass": "#a9d0cc",
+            "frame": "#e0e6e4"
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

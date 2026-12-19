@@ -23,11 +23,12 @@ class ImageAnalysis(unittest.TestCase):
         data = json.loads((ia.HERE / "examples/example-1.jpg.analysis.json").read_text("utf-8"))
         check(data, ia.SCHEMA, ia.SCHEMA)
         self.assertEqual(set(data["observations"]), set(ia.SCHEMA["properties"]["observations"]["properties"]))
-        self.assertEqual(len(data["observations"]), 11)
+        self.assertEqual(len(data["observations"]), 14)
 
     def test_schema_rejects_bad_data(self):
         for seen in ({"buildingColor": {"value": "red", "confidence": 1}}, {"floorCount": {"value": 3, "confidence": 2}}, {"nonsense": {}},
-                     {"arcade": {"value": "yes", "confidence": 1}}, {"floorCount": {"value": True, "confidence": 1}}):
+                     {"arcade": {"value": "yes", "confidence": 1}},
+                     {"facade": {"value": {"sides": {"0": {"wall": "grey"}}}, "confidence": 1}}, {"parts": {"value": [{"kind": "logo", "edge": 0, "at": 0}], "confidence": 1}}, {"floorCount": {"value": True, "confidence": 1}}):
             with self.assertRaises(ValueError):
                 check({"photoId": "a", "observations": seen}, ia.SCHEMA, ia.SCHEMA)
 
@@ -50,6 +51,17 @@ class ImageAnalysis(unittest.TestCase):
         out = ia.analyze(photos, Path("."), Fake(), BUILDINGS, ORIGIN, log=lambda *_: None)
         self.assertEqual(out["buildings"]["way/near"]["wallColor"]["value"], "#bbbbbb")
         self.assertNotIn("way/north", out["buildings"])
+
+    def test_notes_credit_every_photo_used(self):
+        class Fake:
+            def analyze(self, photo, folder):
+                return [{"photoId": photo["id"], "basedOn": ["b"], "observations": {"buildingColor": {"value": "#aabbcc", "confidence": 1}}}] if photo["id"] == "a" else []
+
+        photos = [{"id": "a", "buildingId": "way/near", "author": "Someone", "license": "CC BY 4.0"}, {"id": "b"}]
+        out = ia.analyze(photos, Path("."), Fake(), BUILDINGS, ORIGIN)
+        self.assertEqual(out["buildings"]["way/near"]["wallColor"]["note"], "photo a (Someone, CC BY 4.0); b")
+        with self.assertRaises(ValueError):
+            ia.analyze(photos[:1], Path("."), Fake(), BUILDINGS, ORIGIN)
 
 
 if __name__ == "__main__":

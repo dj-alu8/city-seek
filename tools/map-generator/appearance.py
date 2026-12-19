@@ -146,6 +146,9 @@ def defaults(b, pois, seed):
             top.append("garden")
     look["rooftop"] = source(top, "procedural")
     look["storefronts"] = source(storefronts(b, style, pois, seed), "procedural", "per-bay source inside")
+    # Filled from photos or by hand; src/world/facade.ts describes the fields. Empty = the style decides.
+    look["facade"] = source({}, "procedural")
+    look["parts"] = source([], "procedural")
     return look
 
 

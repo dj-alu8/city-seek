@@ -1,0 +1,91 @@
+[
+  {
+    "photoId": "commons-109637993",
+    "buildingId": "way/206812297",
+    "basedOn": [
+      "commons-146641289"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#c6c1b4",
+        "confidence": 0.85
+      },
+      "buildingStyle": {
+        "value": "office",
+        "confidence": 0.85
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85
+      },
+      "windowLayout": {
+        "value": {
+          "type": "punched",
+          "spacing": 3
+        },
+        "confidence": 0.85
+      },
+      "facade": {
+        "value": {
+          "wall": "#c6c1b4",
+          "window": "punched",
+          "spacing": 3,
+          "glass": "#4f8f90",
+          "frame": "#d8d4c8",
+          "allSides": true,
+          "pier": {
+            "width": 0.3,
+            "depth": 0.18,
+            "every": 1
+          },
+          "crown": {
+            "height": 1,
+            "color": "#cfccc0"
+          },
+          "bands": [
+            {
+              "from": 1,
+              "to": 1,
+              "wall": "#b3ada0"
+            }
+          ]
+        },
+        "confidence": 0.85
+      }
+    }
+  },
+  {
+    "photoId": "commons-109637993",
+    "buildingId": "way/609531690",
+    "basedOn": [
+      "commons-146641289"
+    ],
+    "observations": {
+      "signboard": {
+        "value": [
+          "兆豐金融大樓"
+        ],
+        "confidence": 0.85
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 2,
+            "at": 0.5,
+            "w": 12,
+            "h": 1.5,
+            "d": 4,
+            "y": 3.6,
+            "rise": 1,
+            "color": "#a9adae",
+            "text": "兆豐金融大樓",
+            "ink": "#80510f",
+            "posts": 2
+          }
+        ],
+        "confidence": 0.85
+      }
+    }
+  }
+]

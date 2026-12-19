@@ -1,0 +1,89 @@
+[
+  {
+    "photoId": "commons-169344089",
+    "buildingId": "way/1437064145",
+    "basedOn": [
+      "commons-67133768",
+      "commons-169343709",
+      "commons-169343765",
+      "commons-169343935"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#eeece2",
+        "confidence": 0.85
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.85
+      },
+      "floorCount": {
+        "value": 1,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85
+      },
+      "windowLayout": {
+        "value": {
+          "type": "none"
+        },
+        "confidence": 0.85
+      },
+      "facade": {
+        "value": {
+          "wall": "#eeece2",
+          "window": "none",
+          "allSides": true,
+          "glass": "#8fa5a2",
+          "frame": "#f4f2ea",
+          "spandrel": "#4a4744",
+          "crown": {
+            "height": 0.35,
+            "color": "#e4e1d6",
+            "overhang": 0.5
+          },
+          "colonnade": {
+            "spacing": 4,
+            "size": 0.6,
+            "color": "#f1efe6",
+            "screens": [
+              {
+                "edge": 1,
+                "from": 0.03,
+                "to": 0.37,
+                "window": "framed"
+              },
+              {
+                "edge": 1,
+                "from": 0.48,
+                "to": 0.81,
+                "window": "framed"
+              },
+              {
+                "edge": 1,
+                "from": 0.92,
+                "to": 1,
+                "window": "framed"
+              },
+              {
+                "edge": 0,
+                "from": 0.5,
+                "to": 0.95,
+                "window": "framed"
+              },
+              {
+                "edge": 7,
+                "from": 0.3,
+                "to": 0.95,
+                "window": "framed"
+              }
+            ]
+          }
+        },
+        "confidence": 0.85
+      }
+    }
+  }
+]

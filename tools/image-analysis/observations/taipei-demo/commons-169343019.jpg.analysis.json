@@ -1,0 +1,87 @@
+[
+  {
+    "photoId": "commons-169343019",
+    "buildingId": "way/229029469",
+    "basedOn": [
+      "commons-169343083"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#6b665e",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 6,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "vegetation": {
+        "value": [
+          "爬牆虎"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "strip",
+          "spacing": 3.6
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#6b665e",
+          "window": "strip",
+          "spandrel": "#7b766c",
+          "frame": "#c9c6bc",
+          "glass": "#566268",
+          "spacing": 3.6,
+          "crown": {
+            "height": 0.7
+          },
+          "bands": [
+            {
+              "from": 6,
+              "to": 6,
+              "window": "pair",
+              "spacing": 1.8,
+              "wall": "#c9b184"
+            }
+          ],
+          "sides": {
+            "3": {
+              "ivy": 0.6,
+              "ivyColor": "#5d8a3c"
+            },
+            "4": {
+              "ivy": 0.6,
+              "ivyColor": "#5d8a3c"
+            }
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "tower",
+            "edge": 3,
+            "at": 0.9,
+            "w": 5,
+            "rise": 3.3,
+            "color": "#8b867c",
+            "tile": "slit"
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "photoId": "commons-169340235",
+    "buildingId": "way/229029468",
+    "observations": {
+      "buildingColor": {
+        "value": "#cdb07a",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "第一教學大樓"
+        ],
+        "confidence": 0.8
+      },
+      "windowLayout": {
+        "value": {
+          "type": "pair"
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#cdb07a",
+          "window": "pair",
+          "frame": "#2e2a28",
+          "glass": "#4a5257",
+          "pier": {
+            "width": 0.35,
+            "depth": 0.3,
+            "every": 1
+          },
+          "crown": {
+            "height": 0.6
+          },
+          "sides": {
+            "5": {
+              "braces": {
+                "color": "#d8d0b4",
+                "bays": [
+                  1,
+                  2
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 5,
+            "at": 0.5,
+            "y": 4.2,
+            "w": 3.5,
+            "h": 7,
+            "d": 0.25,
+            "tile": "blocks",
+            "color": "#cdb07a",
+            "glass": "#a9bcb8",
+            "frame": "#d9d3bf"
+          },
+          {
+            "kind": "canopy",
+            "edge": 5,
+            "at": 0.5,
+            "w": 9,
+            "d": 3,
+            "h": 0.8,
+            "y": 3.2,
+            "color": "#a9a7a0",
+            "text": "第一教學大樓",
+            "ink": "#3f3a34"
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]

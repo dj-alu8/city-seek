@@ -1,6 +1,7 @@
 import { pick, seeded, type Rng } from '../core/rng';
 import type { Atlas, Ctx, Region } from './Atlas';
 import { drawShop } from './shopfronts';
+import { drawStyled, type WindowStyle } from './windows';
 
 export const FONT = '"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif';
 /** Mask colours: take the building colour / light up as a window. */
@@ -18,7 +19,7 @@ export function fill(g: Ctx, m: Ctx, color: string, mask: string, x: number, y: 
 }
 
 /** Wall finish that takes the building colour: small tiles with slightly uneven joints. */
-function wall(g: Ctx, m: Ctx, w: number, h: number, rng: Rng): void {
+export function wall(g: Ctx, m: Ctx, w: number, h: number, rng: Rng): void {
   fill(g, m, '#f6f4f0', TINT, 0, 0, w, h);
   g.globalAlpha = 0.05;
   for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 16) if (rng() < 0.4) rect(g, rng() < 0.5 ? '#000' : '#ffe8c8', x, y, 16, 8);
@@ -71,7 +72,8 @@ export class Tiles {
   }
 
   /** One bay of one floor. Variants differ in curtains and frames so repeated windows do not look cloned. */
-  window(type: string, variant: number): Region {
+  window(type: string, variant: number, style?: WindowStyle): Region {
+    if (style) return this.styled(type, variant, style);
     return this.atlas.add(`window/${type}/${variant}`, 128, 128, (g, m, w, h) => {
       const rng = seeded(`window/${type}/${variant}`);
       wall(g, m, w, h, rng);
@@ -119,6 +121,46 @@ export class Tiles {
       } else {
         // Plain wall: only faint horizontal banding, so it can be stretched along any length.
         rect(g, 'rgba(80,60,50,.08)', 0, 0, w, 3);
+      }
+    });
+  }
+
+  /** The same idea with the glass, frame and spandrel colours given by the map. */
+  private styled(type: string, variant: number, style: WindowStyle): Region {
+    const key = `window/${type}/${variant}/${style.glass ?? ''}/${style.frame ?? ''}/${style.spandrel ?? ''}`;
+    return this.atlas.add(key, 128, 128, (g, m, w, h) => {
+      wall(g, m, w, h, seeded(`window/${type}/${variant}`));
+      drawStyled(g, m, type, variant, style);
+    });
+  }
+
+  /** Lettering without a background, to be placed on a wall, fascia or sign. */
+  letters(text: string, ink: string, vertical = false): Region {
+    const chars = [...text];
+    const long = Math.min(512, chars.length * 60);
+    return this.atlas.add(`letters/${text}/${ink}/${vertical}`, vertical ? 60 : long, vertical ? long : 60, (g, m, w, h) => {
+      rect(m, '#060', 0, 0, w, h);
+      g.fillStyle = ink;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const step = long / chars.length;
+      g.font = `900 ${Math.round(Math.min(54, step * 0.94))}px ${FONT}`;
+      chars.forEach((c, i) => g.fillText(c, vertical ? w / 2 : (i + 0.5) * step, vertical ? (i + 0.5) * step + 2 : h / 2 + 2));
+    });
+  }
+
+  get ivy(): Region {
+    return this.atlas.add('ivy', 128, 128, (g, m, w, h) => {
+      const rng = seeded('ivy');
+      rect(m, TINT, 0, 0, w, h);
+      for (let i = 0; i < 300; i++) {
+        const y = rng() * h;
+        // Thins out towards the top, so the plant ends in a ragged edge.
+        if (rng() > 0.25 + y / h) continue;
+        g.fillStyle = pick(rng, ['#fffff0', '#d5dccb', '#b7c4ad', '#eef3dc', '#93a08a']);
+        g.beginPath();
+        g.ellipse(rng() * w, y, 4 + rng() * 5, 3 + rng() * 4, rng() * 3, 0, 7);
+        g.fill();
       }
     });
   }

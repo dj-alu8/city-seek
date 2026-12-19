@@ -29,6 +29,8 @@ def check(value, schema, root, path="$"):
                 check(item, known[key], root, f"{path}.{key}")
             elif schema.get("additionalProperties") is False:
                 raise ValueError(f"{path}: unknown field '{key}'")
+            elif isinstance(schema.get("additionalProperties"), dict):
+                check(item, schema["additionalProperties"], root, f"{path}.{key}")
     if isinstance(value, list):
         for i, item in enumerate(value):
             check(item, schema.get("items", {}), root, f"{path}[{i}]")

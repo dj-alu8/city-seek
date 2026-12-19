@@ -10,7 +10,7 @@ export type Ctx = CanvasRenderingContext2D;
 export type Draw = (g: Ctx, m: Ctx, w: number, h: number) => void;
 
 const WIDTH = 4096;
-const HEIGHT = 3072;
+const HEIGHT = 4096;
 const PAD = 8;
 
 interface Shelf { y: number; x: number; h: number }

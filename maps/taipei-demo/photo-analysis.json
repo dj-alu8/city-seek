@@ -1,0 +1,1491 @@
+{
+  "buildings": {
+    "way/347314128": {
+      "wallColor": {
+        "value": "#dfded8",
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "hotel",
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "arched",
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 3.6,
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#dfded8",
+          "window": "arched",
+          "spacing": 3.6,
+          "glass": "#5b7076",
+          "frame": "#f0efea",
+          "spandrel": "#dfded8",
+          "pier": {
+            "width": 0.5,
+            "depth": 0.2,
+            "every": 3
+          },
+          "crown": {
+            "height": 1.5,
+            "color": "#e6e5df"
+          },
+          "bands": [
+            {
+              "from": 1,
+              "to": 3,
+              "wall": "#9a8172"
+            }
+          ]
+        },
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 1,
+            "at": 0.5,
+            "y": 4.3,
+            "w": 6,
+            "h": 6,
+            "d": 0.2,
+            "tile": "arch",
+            "color": "#9a8172",
+            "glass": "#5b7076"
+          },
+          {
+            "kind": "panel",
+            "edge": 1,
+            "at": 0.5,
+            "y": 43.2,
+            "w": 5,
+            "h": 3.2,
+            "d": 0.25,
+            "tile": "arch",
+            "color": "#eceae4",
+            "glass": "#5b7076"
+          },
+          {
+            "kind": "panel",
+            "edge": 1,
+            "at": 0.15,
+            "y": 47.1,
+            "w": 2.6,
+            "h": 1.3,
+            "text": "凱統",
+            "ink": "#b5352c"
+          },
+          {
+            "kind": "panel",
+            "edge": 1,
+            "at": 0.85,
+            "y": 47.1,
+            "w": 2.6,
+            "h": 1.3,
+            "text": "凱統",
+            "ink": "#b5352c"
+          },
+          {
+            "kind": "panel",
+            "edge": 0,
+            "at": 0.2,
+            "y": 14,
+            "w": 2.4,
+            "h": 12,
+            "text": "凱統大飯店",
+            "ink": "#c69a3c",
+            "vertical": true
+          },
+          {
+            "kind": "blade",
+            "edge": 1,
+            "at": 0.04,
+            "y": 5,
+            "w": 1.2,
+            "h": 6,
+            "color": "#7a2f35",
+            "text": "凱統大飯店"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      }
+    },
+    "way/206812297": {
+      "wallColor": {
+        "value": "#c6c1b4",
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      },
+      "style": {
+        "value": "office",
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      },
+      "windowType": {
+        "value": "punched",
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      },
+      "windowSpacing": {
+        "value": 3,
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#c6c1b4",
+          "window": "punched",
+          "spacing": 3,
+          "glass": "#4f8f90",
+          "frame": "#d8d4c8",
+          "allSides": true,
+          "pier": {
+            "width": 0.3,
+            "depth": 0.18,
+            "every": 1
+          },
+          "crown": {
+            "height": 1,
+            "color": "#cfccc0"
+          },
+          "bands": [
+            {
+              "from": 1,
+              "to": 1,
+              "wall": "#b3ada0"
+            }
+          ]
+        },
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      }
+    },
+    "way/609531690": {
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 2,
+            "at": 0.5,
+            "w": 12,
+            "h": 1.5,
+            "d": 4,
+            "y": 3.6,
+            "rise": 1,
+            "color": "#a9adae",
+            "text": "兆豐金融大樓",
+            "ink": "#80510f",
+            "posts": 2
+          }
+        ],
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      }
+    },
+    "way/229029468": {
+      "wallColor": {
+        "value": "#cdb07a",
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "pair",
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#cdb07a",
+          "window": "pair",
+          "frame": "#2e2a28",
+          "glass": "#4a5257",
+          "pier": {
+            "width": 0.35,
+            "depth": 0.3,
+            "every": 1
+          },
+          "crown": {
+            "height": 0.6
+          },
+          "sides": {
+            "5": {
+              "braces": {
+                "color": "#d8d0b4",
+                "bays": [
+                  1,
+                  2
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 5,
+            "at": 0.5,
+            "y": 4.2,
+            "w": 3.5,
+            "h": 7,
+            "d": 0.25,
+            "tile": "blocks",
+            "color": "#cdb07a",
+            "glass": "#a9bcb8",
+            "frame": "#d9d3bf"
+          },
+          {
+            "kind": "canopy",
+            "edge": 5,
+            "at": 0.5,
+            "w": 9,
+            "d": 3,
+            "h": 0.8,
+            "y": 3.2,
+            "color": "#a9a7a0",
+            "text": "第一教學大樓",
+            "ink": "#3f3a34"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029470": {
+      "wallColor": {
+        "value": "#c9b78f",
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "pair",
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#c9b78f",
+          "window": "pair",
+          "frame": "#3a3632",
+          "glass": "#465055",
+          "pier": {
+            "width": 0.4,
+            "depth": 0.3,
+            "every": 1
+          },
+          "crown": {
+            "height": 0.6
+          },
+          "sides": {
+            "6": {
+              "braces": {
+                "color": "#e0d6b8",
+                "bays": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 8,
+            "at": 0.5,
+            "w": 13,
+            "d": 3,
+            "h": 0.5,
+            "y": 3,
+            "color": "#8f897c",
+            "posts": 4
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/199373555": {
+      "wallColor": {
+        "value": "#5b4638",
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "framed",
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 3.2,
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#5b4638",
+          "window": "framed",
+          "frame": "#e6e4dc",
+          "glass": "#53636a",
+          "spacing": 3.2,
+          "ivy": 0.35,
+          "ivyColor": "#7a6248",
+          "crown": {
+            "height": 0.9,
+            "overhang": 0.8,
+            "color": "#a8a49b"
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "tower",
+            "edge": 0,
+            "at": 0.07,
+            "w": 5,
+            "rise": 1.5,
+            "color": "#7fa39b",
+            "glass": "#a8cfc6",
+            "frame": "#4f7a72"
+          },
+          {
+            "kind": "canopy",
+            "edge": 0,
+            "at": 0.5,
+            "w": 8,
+            "d": 2.6,
+            "h": 0.9,
+            "y": 3.2,
+            "color": "#e9e7df",
+            "text": "土木工程館",
+            "ink": "#c79a3a",
+            "posts": 4
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029588": {
+      "wallColor": {
+        "value": "#b9b9b4",
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "rooftop": {
+        "value": [
+          "stairhouse",
+          "garden"
+        ],
+        "confidence": 0.6,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "windowType": {
+        "value": "strip",
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#b9b9b4",
+          "window": "strip",
+          "spandrel": "#c08a5a",
+          "glass": "#5c6668",
+          "frame": "#8f8f8a",
+          "pier": {
+            "width": 0.5,
+            "depth": 0.5,
+            "every": 2
+          },
+          "beam": {
+            "height": 0.4,
+            "depth": 0.6
+          },
+          "planters": 0.5,
+          "columns": {
+            "2": "lattice",
+            "5": "lattice"
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.3,
+            "y": 3.8,
+            "w": 4,
+            "h": 16.5,
+            "d": 0.3,
+            "color": "#d9a86c",
+            "text": "國立臺北科技大學",
+            "ink": "#4a3524",
+            "vertical": true
+          },
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.62,
+            "y": 3.8,
+            "w": 5,
+            "h": 16.5,
+            "d": 0.2,
+            "tile": "louvre",
+            "color": "#a8a8a2"
+          },
+          {
+            "kind": "canopy",
+            "edge": 5,
+            "at": 0.5,
+            "w": 8,
+            "d": 3,
+            "h": 1.2,
+            "y": 3.3,
+            "color": "#b98a52",
+            "text": "設計學院",
+            "ink": "#fff6e0",
+            "posts": 2,
+            "planted": true
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      }
+    },
+    "way/229029586": {
+      "wallColor": {
+        "value": "#d9d5c8",
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "rounded",
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 3.4,
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#d9d5c8",
+          "window": "rounded",
+          "spandrel": "#8f3f2c",
+          "frame": "#f0eee8",
+          "glass": "#51606a",
+          "spacing": 3.4,
+          "pier": {
+            "width": 0.5,
+            "depth": 0.5,
+            "every": 1
+          },
+          "crown": {
+            "height": 1,
+            "overhang": 0.9,
+            "color": "#9b978d"
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 1,
+            "at": 0.5,
+            "w": 12,
+            "d": 4,
+            "h": 0.95,
+            "y": 3.2,
+            "color": "#c9c5ba",
+            "text": "材資館",
+            "ink": "#5a3a2c",
+            "posts": 4,
+            "fold": 4,
+            "rise": 0.7
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029471": {
+      "wallColor": {
+        "value": "#d8c48f",
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "framed",
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 3.4,
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#d8c48f",
+          "window": "framed",
+          "frame": "#efe8d4",
+          "glass": "#56646a",
+          "spacing": 3.4,
+          "crown": {
+            "height": 0.8
+          },
+          "sides": {
+            "6": {
+              "window": "lattice",
+              "frame": "#e4e0d6",
+              "pier": {
+                "width": 0.9,
+                "depth": 0.25,
+                "every": 2
+              },
+              "ivy": 0.5,
+              "ivyColor": "#4f7a35",
+              "braces": {
+                "color": "#d9c88f",
+                "bays": [
+                  2,
+                  6,
+                  10,
+                  14
+                ],
+                "from": 2,
+                "to": 3
+              }
+            }
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 4,
+            "at": 0.5,
+            "w": 8,
+            "d": 2.6,
+            "h": 0.9,
+            "y": 3.2,
+            "color": "#eadfb9",
+            "text": "第四教學大樓",
+            "ink": "#5a4630"
+          },
+          {
+            "kind": "panel",
+            "edge": 4,
+            "at": 0.5,
+            "y": 4.5,
+            "w": 8,
+            "h": 4,
+            "d": 0.25,
+            "tile": "louvre",
+            "color": "#7d4a35"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/283887809": {
+      "wallColor": {
+        "value": "#6f6c66",
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "punched",
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 1.7,
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#6f6c66",
+          "window": "punched",
+          "frame": "#d9d2bb",
+          "glass": "#3f4a4c",
+          "spacing": 1.7,
+          "pier": {
+            "color": "#8b8880",
+            "width": 0.3,
+            "depth": 0.6,
+            "every": 1,
+            "rise": 1
+          },
+          "crown": {
+            "height": 0.8
+          },
+          "ivy": 0.12,
+          "bands": [
+            {
+              "from": 1,
+              "to": 1,
+              "window": "lattice",
+              "frame": "#d8d4c8"
+            }
+          ]
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 1,
+            "at": 0.5,
+            "w": 7,
+            "d": 2.5,
+            "h": 0.6,
+            "y": 3,
+            "color": "#4b4844"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/283887803": {
+      "wallColor": {
+        "value": "#a9a5a0",
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "strip",
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 4.1,
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#a9a5a0",
+          "window": "strip",
+          "spandrel": "#a9a5a0",
+          "frame": "#eceae4",
+          "glass": "#5f7376",
+          "spacing": 4.1,
+          "beam": {
+            "height": 0.9,
+            "depth": 0.7,
+            "color": "#b5b1ab"
+          },
+          "pier": {
+            "width": 0.9,
+            "depth": 0.7,
+            "every": 2
+          },
+          "crown": {
+            "height": 1.1
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "canopy",
+            "edge": 2,
+            "at": 0.45,
+            "w": 34,
+            "d": 3,
+            "h": 0.4,
+            "y": 4.3,
+            "color": "#cfd6d6"
+          },
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.4,
+            "y": 7.2,
+            "w": 9,
+            "h": 1.3,
+            "d": 0.75,
+            "text": "第六教學大樓",
+            "ink": "#f6f4ec"
+          },
+          {
+            "kind": "tower",
+            "edge": 2,
+            "at": 0.93,
+            "w": 5,
+            "rise": 2,
+            "d": 0.8,
+            "color": "#8fb3b0",
+            "glass": "#a9d0cc",
+            "frame": "#e0e6e4"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029469": {
+      "wallColor": {
+        "value": "#6b665e",
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "strip",
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 3.6,
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#6b665e",
+          "window": "strip",
+          "spandrel": "#7b766c",
+          "frame": "#c9c6bc",
+          "glass": "#566268",
+          "spacing": 3.6,
+          "crown": {
+            "height": 0.7
+          },
+          "bands": [
+            {
+              "from": 6,
+              "to": 6,
+              "window": "pair",
+              "spacing": 1.8,
+              "wall": "#c9b184"
+            }
+          ],
+          "sides": {
+            "3": {
+              "ivy": 0.6,
+              "ivyColor": "#5d8a3c"
+            },
+            "4": {
+              "ivy": 0.6,
+              "ivyColor": "#5d8a3c"
+            }
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "tower",
+            "edge": 3,
+            "at": 0.9,
+            "w": 5,
+            "rise": 3.3,
+            "color": "#8b867c",
+            "tile": "slit"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/1437064145": {
+      "wallColor": {
+        "value": "#eeece2",
+        "confidence": 0.85,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "school",
+        "confidence": 0.85,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "none",
+        "confidence": 0.85,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#eeece2",
+          "window": "none",
+          "allSides": true,
+          "glass": "#8fa5a2",
+          "frame": "#f4f2ea",
+          "spandrel": "#4a4744",
+          "crown": {
+            "height": 0.35,
+            "color": "#e4e1d6",
+            "overhang": 0.5
+          },
+          "colonnade": {
+            "spacing": 4,
+            "size": 0.6,
+            "color": "#f1efe6",
+            "screens": [
+              {
+                "edge": 1,
+                "from": 0.03,
+                "to": 0.37,
+                "window": "framed"
+              },
+              {
+                "edge": 1,
+                "from": 0.48,
+                "to": 0.81,
+                "window": "framed"
+              },
+              {
+                "edge": 1,
+                "from": 0.92,
+                "to": 1,
+                "window": "framed"
+              },
+              {
+                "edge": 0,
+                "from": 0.5,
+                "to": 0.95,
+                "window": "framed"
+              },
+              {
+                "edge": 7,
+                "from": 0.3,
+                "to": 0.95,
+                "window": "framed"
+              }
+            ]
+          }
+        },
+        "confidence": 0.85,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/271231737": {
+      "wallColor": {
+        "value": "#dccfa6",
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "style": {
+        "value": "office",
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "windowType": {
+        "value": "fins",
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "windowSpacing": {
+        "value": 4,
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#dccfa6",
+          "window": "fins",
+          "spacing": 4,
+          "glass": "#56646a",
+          "frame": "#e9dfbf",
+          "pier": {
+            "width": 0.7,
+            "depth": 0.45,
+            "every": 1
+          },
+          "crown": {
+            "height": 1.6,
+            "color": "#d6c898"
+          },
+          "bands": [
+            {
+              "from": 1,
+              "to": 1,
+              "wall": "#a39d93",
+              "window": "mullion"
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "window": "strip",
+              "spandrel": "#7a5a44"
+            }
+          ],
+          "sides": {
+            "5": {
+              "window": "slit",
+              "spacing": 2.5
+            },
+            "8": {
+              "columns": {
+                "3": "slit",
+                "6": "slit"
+              },
+              "braces": {
+                "color": "#4f7a35",
+                "bays": [
+                  1,
+                  3,
+                  6,
+                  8
+                ],
+                "from": 2,
+                "to": 8
+              }
+            },
+            "9": {
+              "window": "none"
+            },
+            "10": {
+              "window": "slit",
+              "wall": "#6b6358"
+            },
+            "11": {
+              "window": "none"
+            },
+            "13": {
+              "window": "none"
+            },
+            "15": {
+              "window": "none"
+            }
+          }
+        },
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 9,
+            "at": 0.5,
+            "y": 13.9,
+            "w": 3.9,
+            "h": 19.6,
+            "d": 0.3,
+            "color": "#a8472f",
+            "text": "證券期貨大樓",
+            "ink": "#f4e8c8",
+            "vertical": true
+          },
+          {
+            "kind": "panel",
+            "edge": 9,
+            "at": 0.5,
+            "y": 3.9,
+            "w": 3.9,
+            "h": 6.4,
+            "d": 0.3,
+            "color": "#a8472f"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      }
+    },
+    "way/360364147": {
+      "wallColor": {
+        "value": "#dedcd2",
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "style": {
+        "value": "office",
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "rooftop": {
+        "value": [
+          "addition",
+          "machinery"
+        ],
+        "confidence": 0.6,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "windowType": {
+        "value": "strip",
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "windowSpacing": {
+        "value": 4.3,
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#dedcd2",
+          "window": "strip",
+          "spandrel": "#4a403d",
+          "glass": "#5d6a6e",
+          "frame": "#c9c6bb",
+          "spacing": 4.3,
+          "pier": {
+            "width": 0.8,
+            "depth": 0.35,
+            "every": 1
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      }
+    },
+    "way/264299564": {
+      "wallColor": {
+        "value": "#8d8c88",
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "style": {
+        "value": "office",
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "rooftop": {
+        "value": [
+          "machinery"
+        ],
+        "confidence": 0.6,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "windowType": {
+        "value": "mullion",
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "windowSpacing": {
+        "value": 3,
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "facade": {
+        "value": {
+          "wall": "#8d8c88",
+          "window": "mullion",
+          "glass": "#4fa3a0",
+          "frame": "#e8eeee",
+          "spacing": 3,
+          "pier": {
+            "color": "#8d8c88",
+            "width": 1.1,
+            "depth": 0.35,
+            "every": 3
+          },
+          "crown": {
+            "height": 1.2,
+            "color": "#e9ebe8",
+            "overhang": 0.3
+          },
+          "bands": [
+            {
+              "from": 13,
+              "to": 14,
+              "window": "strip",
+              "wall": "#e9ebe8",
+              "spandrel": "#e9ebe8"
+            }
+          ],
+          "sides": {
+            "8": {
+              "window": "fins",
+              "wall": "#e9ebe8",
+              "spacing": 2,
+              "pier": {
+                "color": "#f2f3f0",
+                "width": 0.3,
+                "depth": 0.5,
+                "every": 1
+              }
+            }
+          }
+        },
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      }
+    }
+  },
+  "review": {
+    "way/347314128": {
+      "floorCount": {
+        "value": 12,
+        "confidence": 0.7,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "凱統大飯店",
+          "凱統"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      },
+      "arcade": {
+        "value": true,
+        "confidence": 0.8,
+        "note": "photo commons-102019889 (Solomon203, CC BY-SA 4.0); commons-52758449 (Solomon203, CC BY-SA 4.0); commons-52794782 (Solomon203, CC BY-SA 4.0); commons-131140434 (KClinla, CC BY-SA 4.0)"
+      }
+    },
+    "way/609531690": {
+      "signboard": {
+        "value": [
+          "兆豐金融大樓"
+        ],
+        "confidence": 0.85,
+        "note": "photo commons-109637993 (玄史生, CC0); commons-146641289 (玄史生, CC0)"
+      }
+    },
+    "way/229029468": {
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "第一教學大樓"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340235 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029470": {
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7,
+        "note": "photo commons-169340274 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/199373555": {
+      "floorCount": {
+        "value": 5,
+        "confidence": 0.7,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "土木工程館"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      },
+      "vegetation": {
+        "value": [
+          "枯藤"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340313 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029588": {
+      "floorCount": {
+        "value": 6,
+        "confidence": 0.7,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "signboard": {
+        "value": [
+          "設計學院"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      },
+      "vegetation": {
+        "value": [
+          "外廊花台"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340357 (阿道, CC BY-SA 4.0); commons-7389282 (玄史生, CC BY-SA 3.0); commons-56459780 (lienyuan lee, CC BY 3.0)"
+      }
+    },
+    "way/229029586": {
+      "floorCount": {
+        "value": 5,
+        "confidence": 0.7,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "材資館"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340459 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029471": {
+      "floorCount": {
+        "value": 3,
+        "confidence": 0.7,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "第四教學大樓"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      },
+      "vegetation": {
+        "value": [
+          "爬牆虎"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169340833 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/283887809": {
+      "floorCount": {
+        "value": 4,
+        "confidence": 0.7,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      },
+      "vegetation": {
+        "value": [
+          "爬牆虎"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169341894 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/283887803": {
+      "floorCount": {
+        "value": 8,
+        "confidence": 0.7,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "第六教學大樓"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169342055 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/229029469": {
+      "floorCount": {
+        "value": 6,
+        "confidence": 0.7,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      },
+      "vegetation": {
+        "value": [
+          "爬牆虎"
+        ],
+        "confidence": 0.8,
+        "note": "photo commons-169343019 (阿道, CC BY-SA 4.0); commons-169343083 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/1437064145": {
+      "floorCount": {
+        "value": 1,
+        "confidence": 0.7,
+        "note": "photo commons-169344089 (阿道, CC BY-SA 4.0); commons-67133768 (林高志, CC BY-SA 4.0); commons-169343709 (阿道, CC BY-SA 4.0); commons-169343765 (阿道, CC BY-SA 4.0); commons-169343935 (阿道, CC BY-SA 4.0)"
+      }
+    },
+    "way/271231737": {
+      "floorCount": {
+        "value": 10,
+        "confidence": 0.7,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      },
+      "signboard": {
+        "value": [
+          "證券期貨大樓"
+        ],
+        "confidence": 0.85,
+        "note": "photo commons-203568216 (Yu tptw, CC BY-SA 4.0); commons-14512000 (Solomon203, CC BY-SA 3.0); commons-163171741 (Solomon203, CC BY-SA 4.0)"
+      }
+    },
+    "way/360364147": {
+      "floorCount": {
+        "value": 7,
+        "confidence": 0.7,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      },
+      "arcade": {
+        "value": true,
+        "confidence": 0.8,
+        "note": "photo commons-30738864 (Solomon203, CC BY-SA 3.0)"
+      }
+    },
+    "way/264299564": {
+      "floorCount": {
+        "value": 14,
+        "confidence": 0.7,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      },
+      "arcade": {
+        "value": true,
+        "confidence": 0.8,
+        "note": "photo commons-49138802 (Tianmu peter, CC BY 3.0); commons-49138823 (Tianmu peter, CC BY 3.0); commons-49138828 (Tianmu peter, CC BY 3.0)"
+      }
+    }
+  },
+  "unmatched": []
+}

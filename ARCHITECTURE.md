@@ -56,7 +56,13 @@ GeoJSON 的座標是本地公尺，不是經緯度（`crs` 有註明），這樣
 
 ## 影像分析（`tools/image-analysis/`）
 
-照片 manifest（位置、方位角或 building ID）→ provider → 符合 `schema.json` 的結構化 JSON → matcher 對應建築 → `photo-analysis.json`。Phase 1 只有讀取人工 JSON 的 provider；之後的 AI provider 實作同一介面即可。
+照片 manifest（位置、方位角或 building ID）→ provider → 符合 `schema.json` 的結構化 JSON → matcher 對應建築 → `photo-analysis.json`。目前只有讀取現成 JSON 的 provider；之後的 AI provider 實作同一介面即可。
+
+台北地圖的觀察紀錄與照片來源在 `observations/taipei-demo/`。每個欄位的 `note` 會寫入照片代號、作者與授權。
+
+### 立面資料
+
+外觀裡的 `facade` 描述整棟或單一面的開窗、壁柱、樓板線、樓層分段與架空柱列；`parts` 描述單一構件：`panel`、`canopy`、`tower`、`blade`。型別在 `src/world/facade.ts`，窗型畫在 `src/renderer/windows.ts`。位置一律從街上看、由左往右算。雨遮柱與柱列的位置由網格與碰撞共用同一個函式，因此看到的柱子一定擋得住人。
 
 ## 街景照片蒐集（`tools/street-images/`）
 

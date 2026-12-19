@@ -1,0 +1,141 @@
+[
+  {
+    "photoId": "commons-203568216",
+    "buildingId": "way/271231737",
+    "basedOn": [
+      "commons-14512000",
+      "commons-163171741"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#dccfa6",
+        "confidence": 0.85
+      },
+      "buildingStyle": {
+        "value": "office",
+        "confidence": 0.85
+      },
+      "floorCount": {
+        "value": 10,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.85
+      },
+      "signboard": {
+        "value": [
+          "證券期貨大樓"
+        ],
+        "confidence": 0.85
+      },
+      "windowLayout": {
+        "value": {
+          "type": "fins",
+          "spacing": 4
+        },
+        "confidence": 0.85
+      },
+      "facade": {
+        "value": {
+          "wall": "#dccfa6",
+          "window": "fins",
+          "spacing": 4,
+          "glass": "#56646a",
+          "frame": "#e9dfbf",
+          "pier": {
+            "width": 0.7,
+            "depth": 0.45,
+            "every": 1
+          },
+          "crown": {
+            "height": 1.6,
+            "color": "#d6c898"
+          },
+          "bands": [
+            {
+              "from": 1,
+              "to": 1,
+              "wall": "#a39d93",
+              "window": "mullion"
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "window": "strip",
+              "spandrel": "#7a5a44"
+            }
+          ],
+          "sides": {
+            "5": {
+              "window": "slit",
+              "spacing": 2.5
+            },
+            "8": {
+              "columns": {
+                "3": "slit",
+                "6": "slit"
+              },
+              "braces": {
+                "color": "#4f7a35",
+                "bays": [
+                  1,
+                  3,
+                  6,
+                  8
+                ],
+                "from": 2,
+                "to": 8
+              }
+            },
+            "9": {
+              "window": "none"
+            },
+            "10": {
+              "window": "slit",
+              "wall": "#6b6358"
+            },
+            "11": {
+              "window": "none"
+            },
+            "13": {
+              "window": "none"
+            },
+            "15": {
+              "window": "none"
+            }
+          }
+        },
+        "confidence": 0.85
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 9,
+            "at": 0.5,
+            "y": 13.9,
+            "w": 3.9,
+            "h": 19.6,
+            "d": 0.3,
+            "color": "#a8472f",
+            "text": "證券期貨大樓",
+            "ink": "#f4e8c8",
+            "vertical": true
+          },
+          {
+            "kind": "panel",
+            "edge": 9,
+            "at": 0.5,
+            "y": 3.9,
+            "w": 3.9,
+            "h": 6.4,
+            "d": 0.3,
+            "color": "#a8472f"
+          }
+        ],
+        "confidence": 0.85
+      }
+    }
+  }
+]

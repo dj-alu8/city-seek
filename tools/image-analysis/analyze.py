@@ -2,7 +2,7 @@
 
   python tools/image-analysis/analyze.py --map maps/<id> --manifest photos.json --provider manual
 
-Manifest: [{"id", "file", "lat", "lon", "heading", "buildingId"?}]   heading: compass degrees, 0 = north.
+Manifest: [{"id", "file", "lat", "lon", "heading", "buildingId"?, "author"?, "license"?, "sourceUrl"?}]   heading: compass degrees, 0 = north.
 A provider looks at one photo and returns objects that follow schema.json. To add a vision model later, write a
 class with the same analyze() method and register it in PROVIDERS; nothing else changes.
 """
@@ -66,7 +66,8 @@ def match(photo, buildings, origin, reach=80, rays=RAYS):
 def to_appearance(observations):
     """Map observations onto the generator's appearance fields; weak guesses are dropped."""
     out, extra = {}, {}
-    names = {"buildingColor": "wallColor", "buildingStyle": "style", "balcony": "balcony", "landmarkFeatures": "features"}
+    names = {"buildingColor": "wallColor", "buildingStyle": "style", "balcony": "balcony", "landmarkFeatures": "features",
+             "rooftop": "rooftop", "facade": "facade", "parts": "parts"}
     for key, seen in observations.items():
         if seen["confidence"] < MIN_CONFIDENCE:
             continue
@@ -83,6 +84,18 @@ def to_appearance(observations):
     return out, extra
 
 
+def credit(photo_ids, photos):
+    """Says which photos an observation rests on, with author and licence where the manifest has them."""
+    known = {p["id"]: p for p in photos}
+    out = []
+    for i in photo_ids:
+        if i not in known:
+            raise ValueError(f"result refers to photo {i}, which is not in the manifest")
+        by = ", ".join(v for v in (known[i].get("author"), known[i].get("license")) if v)
+        out.append(f"{i} ({by})" if by else i)
+    return f"photo {'; '.join(out)}"
+
+
 def analyze(photos, folder, provider, buildings, origin, log=print):
     merged, review, unmatched = {}, {}, []
     for photo in photos:
@@ -92,12 +105,13 @@ def analyze(photos, folder, provider, buildings, origin, log=print):
             if not target:
                 unmatched.append(photo["id"])
                 continue
+            note = credit([photo["id"], *result.get("basedOn", [])], photos)
             fields, extra = to_appearance(result["observations"])
             for store, values in ((merged, fields), (review, extra)):
                 for key, entry in values.items():
                     have = store.setdefault(target, {}).get(key)
                     if not have or entry["confidence"] > have["confidence"]:
-                        store[target][key] = {**entry, "note": f"photo {photo['id']}"}
+                        store[target][key] = {**entry, "note": note}
     for photo_id in unmatched:
         log(f"[image-analysis] photo {photo_id} matches no building; add buildingId to the manifest")
     return {"buildings": merged, "review": review, "unmatched": unmatched}

@@ -1,0 +1,120 @@
+[
+  {
+    "photoId": "commons-169340357",
+    "buildingId": "way/229029588",
+    "basedOn": [
+      "commons-7389282",
+      "commons-56459780"
+    ],
+    "observations": {
+      "buildingColor": {
+        "value": "#b9b9b4",
+        "confidence": 0.8
+      },
+      "buildingStyle": {
+        "value": "school",
+        "confidence": 0.8
+      },
+      "floorCount": {
+        "value": 6,
+        "confidence": 0.7
+      },
+      "balcony": {
+        "value": 0,
+        "confidence": 0.8
+      },
+      "signboard": {
+        "value": [
+          "設計學院"
+        ],
+        "confidence": 0.8
+      },
+      "vegetation": {
+        "value": [
+          "外廊花台"
+        ],
+        "confidence": 0.8
+      },
+      "rooftop": {
+        "value": [
+          "stairhouse",
+          "garden"
+        ],
+        "confidence": 0.6
+      },
+      "windowLayout": {
+        "value": {
+          "type": "strip"
+        },
+        "confidence": 0.8
+      },
+      "facade": {
+        "value": {
+          "wall": "#b9b9b4",
+          "window": "strip",
+          "spandrel": "#c08a5a",
+          "glass": "#5c6668",
+          "frame": "#8f8f8a",
+          "pier": {
+            "width": 0.5,
+            "depth": 0.5,
+            "every": 2
+          },
+          "beam": {
+            "height": 0.4,
+            "depth": 0.6
+          },
+          "planters": 0.5,
+          "columns": {
+            "2": "lattice",
+            "5": "lattice"
+          }
+        },
+        "confidence": 0.8
+      },
+      "parts": {
+        "value": [
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.3,
+            "y": 3.8,
+            "w": 4,
+            "h": 16.5,
+            "d": 0.3,
+            "color": "#d9a86c",
+            "text": "國立臺北科技大學",
+            "ink": "#4a3524",
+            "vertical": true
+          },
+          {
+            "kind": "panel",
+            "edge": 2,
+            "at": 0.62,
+            "y": 3.8,
+            "w": 5,
+            "h": 16.5,
+            "d": 0.2,
+            "tile": "louvre",
+            "color": "#a8a8a2"
+          },
+          {
+            "kind": "canopy",
+            "edge": 5,
+            "at": 0.5,
+            "w": 8,
+            "d": 3,
+            "h": 1.2,
+            "y": 3.3,
+            "color": "#b98a52",
+            "text": "設計學院",
+            "ink": "#fff6e0",
+            "posts": 2,
+            "planted": true
+          }
+        ],
+        "confidence": 0.8
+      }
+    }
+  }
+]
